@@ -1,0 +1,7 @@
+# Supabase CLI 설정 (삼남매 포인트 플래너)
+# book-quiz 함수는 앱이 Supabase publishable(anon) 키를 apikey/Authorization 으로 보내 호출합니다.
+# publishable 키는 JWT 가 아니므로 함수 게이트웨이의 JWT 검증을 끕니다.
+project_id = "ykpgnpvpraisgrlmwbco"
+
+[functions.book-quiz]
+verify_jwt = false

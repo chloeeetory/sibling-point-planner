@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- 삼남매 포인트 플래너 v10 (2026-11-27)
+<!-- 삼남매 포인트 플래너 v11 (2026-11-30)
+     · 📖 독서 인증: 부모가 항목에 '독서퀴즈'를 켜면, 아이가 책 표지 사진을 올리고 AI가 읽은 제목으로 3문제 퀴즈를 풀어 2문제 이상 맞히면 '승인 대기'로 올라간다
+     · AI(책 표지 읽기·퀴즈 만들기) 연결 전에는 책 제목 + 기억나는 내용 한 줄로 대신 올리는 안전한 대체 제출
      · 📸 사진 인증: 아이가 사진을 올리면 '승인 대기'로 두고, 부모가 승인해야 완료·포인트 적립 (반려하면 다시 올리기)
      · 부모 모드 상단 '📸 사진 인증 승인' — 아이·날짜·할 일·예정 포인트·사진(크게 보기)·승인/반려
      · 상단 부모 모드 버튼·부모 탭: 승인 대기(사진 인증 + 보상 신청) 건수 배지 + 상단 대기 알림 띠
@@ -258,6 +260,34 @@
   .proofside{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px}
   .proofside .mini{width:100%;min-height:38px;font-size:12.5px}
   .proofnophoto{width:96px;height:96px;border-radius:14px;background:#f8fafc;border:1.5px dashed #cbd5e1;display:grid;place-items:center;font-size:11px;font-weight:800;color:#94a3b8;text-align:center;padding:6px}
+  /* v11: 📖 독서 인증 (책 표지 사진 → AI 제목 확인 → 3문제 퀴즈) */
+  .bq-tagline{font-size:11.5px;font-weight:800;color:#1d4ed8;background:#eef4ff;border-radius:9px;padding:5px 8px;margin-top:6px;line-height:1.45;word-break:keep-all}
+  .bq-cover{width:100%;max-height:150px;border-radius:16px;overflow:hidden;background:#0f172a;display:grid;place-items:center;margin:2px 0 12px}
+  .bq-cover img{max-width:100%;max-height:150px;display:block;object-fit:contain}
+  .bq-book{background:#f2f7ff;border:1.5px solid #dbe8ff;border-radius:14px;padding:10px 12px;margin:0 0 12px}
+  .bq-book .bqt{font-size:14px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+  .bq-book .bqa{font-size:11.5px;font-weight:700;color:var(--ink-3);margin-top:3px}
+  .bq-book .bqs{font-size:12px;font-weight:800;color:#15803d;margin-top:5px}
+  .bq-note{background:#fffbeb;border:1.5px solid #fde68a;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:12px;font-weight:700;color:#92620a;line-height:1.55;word-break:keep-all}
+  .bq-q{background:#fff;border:1.5px solid #eef1f7;border-radius:16px;padding:11px 12px;margin-bottom:9px;box-shadow:var(--shadow-sm)}
+  .bq-qn{display:inline-block;font-size:10.5px;font-weight:800;color:#2f6bf0;background:#eef4ff;border-radius:7px;padding:2px 6px}
+  .bq-qt{font-size:13.5px;font-weight:800;line-height:1.45;margin:6px 0 8px;letter-spacing:-.02em;word-break:keep-all}
+  .bq-choice{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;border:1.5px solid #eef1f7;background:#fbfcfe;border-radius:12px;padding:9px 10px;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.4;font-family:inherit;cursor:pointer;word-break:keep-all}
+  .bq-choice .bqc{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #cbd5e1;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;background:#fff}
+  .bq-choice.on{border-color:#2f6bf0;background:#eef4ff;color:var(--ink)}
+  .bq-choice.on .bqc{border-color:#2f6bf0;background:#2f6bf0;color:#fff}
+  .bq-score{text-align:center;font-size:13px;font-weight:800;border-radius:14px;padding:11px;margin:2px 0 10px;line-height:1.5}
+  .bq-score.ok{background:#eefaf3;color:#15803d;border:1.5px solid #bbf7d0}
+  .bq-score.no{background:#fff7ed;color:#b45309;border:1.5px solid #fed7aa}
+  .bq-spin{text-align:center;padding:16px 6px 10px}
+  .bq-spin .bqe{font-size:30px;line-height:1}
+  .bq-spin .bqs-text{font-size:14px;font-weight:800;margin-top:10px}
+  .bq-spin .bqs-sub{font-size:11.5px;font-weight:700;color:var(--ink-3);margin-top:5px;line-height:1.5}
+  .bq-dots{margin-top:12px}
+  .bq-dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2f6bf0;margin:0 3px;animation:bqbeat 1s infinite;opacity:.35}
+  .bq-dots i:nth-child(2){animation-delay:.16s}
+  .bq-dots i:nth-child(3){animation-delay:.32s}
+  @keyframes bqbeat{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
   .reqrow:last-child{margin-bottom:0}
   .req-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .req-kid{font-size:13px;font-weight:800;letter-spacing:-.02em}
@@ -801,7 +831,7 @@
     var tasks = [];
     var order = 0;
     function mk(childId, title, time, note, points){
-      tasks.push({id:uid(), childId:childId, title:title, time:time, note:note, points:points, order:order++});
+      tasks.push({id:uid(), childId:childId, title:title, time:time, note:note, points:points, order:order++, needPhoto:false, bookQuiz:false});
     }
     // 지민 (6학년)
     mk('jimin','학교 숙제','16:00','알림장 확인하고 하기',10);
@@ -945,6 +975,7 @@
       t.time = t.time || '';
       t.note = t.note || '';
       t.needPhoto = !!t.needPhoto;
+      t.bookQuiz = !!t.bookQuiz;    /* v11: 📖 독서 인증(책 표지 사진 + AI 3문제 퀴즈) */
       if(!s.children.some(function(c){ return c.id === t.childId; })) t.childId = s.children[0].id;
       return t;
     });
@@ -1013,6 +1044,20 @@
           if(typeof e.photo === 'string') e.photo = {src: e.photo, ts: e.ts || Date.now(), mode: 'local'};
           if(e.photo && (typeof e.photo.src !== 'string' || !e.photo.src)) delete e.photo;
           if(e.photo && typeof e.photo.ts !== 'number') e.photo.ts = e.ts || Date.now();
+          /* v11: 독서 인증으로 올린 책 정보(제목·저자·퀴즈 점수) 정리 */
+          if(e.book !== undefined){
+            if(!e.book || typeof e.book !== 'object'){ delete e.book; }
+            else {
+              e.book.title = String(e.book.title || '').trim().slice(0, 60);
+              e.book.author = String(e.book.author || '').trim().slice(0, 60);
+              e.book.score = String(e.book.score || '').trim().slice(0, 12);
+              e.book.memo = String(e.book.memo || '').trim().slice(0, 80);
+              e.book.fallback = !!e.book.fallback;
+              e.book.correct = Math.max(0, parseInt(e.book.correct, 10) || 0);
+              e.book.total = Math.max(0, parseInt(e.book.total, 10) || 0);
+              if(!e.book.title && !e.book.score && !e.book.memo) delete e.book;
+            }
+          }
           /* v10: 승인 대기 상태는 사진이 있을 때만 유지한다 (사진이 사라졌으면 다시 올리게 비운다) */
           if(e.status !== undefined && e.status !== 'pending') delete e.status;
           if(e.status === 'pending'){
@@ -1283,9 +1328,11 @@
     var c = state.checks[key];
     return (c && c[id]) || {};
   }
-  /* 📷 사진 인증 규칙: 사진 인증이 필요한 항목은 그 날짜에 사진이 붙은 체크만 '완료'로 친다.
+  /* 📷 사진 인증 규칙: 사진 인증이나 독서퀴즈(v11)가 필요한 항목은 그 날짜에 사진이 붙은 체크만 '완료'로 친다.
      (부모가 직접 확인해 준 체크는 byParent 로 남겨 사진 없이도 완료로 인정한다) */
-  function photoRequired(t){ return !!(t && t.needPhoto); }
+  function photoRequired(t){ return !!(t && (t.needPhoto || t.bookQuiz)); }
+  /* v11: 📖 독서퀴즈 항목인가 (책 표지 사진 + AI 퀴즈 3문제) */
+  function bookQuizRequired(t){ return !!(t && t.bookQuiz); }
   /* v10: 사진을 올렸지만 부모 승인 전인 체크 (승인 전에는 완료도 적립도 아니다) */
   function proofPending(t, entry){ return !!entry && entry.status === 'pending'; }
   function checkVerified(t, entry){
@@ -1314,7 +1361,7 @@
           var e = b[tid], t = findTask(tid);
           if(!t || !proofPending(t, e)) return;
           out.push({dayKey:k, kidId:cid, taskId:tid, title:t.title, points:t.points,
-                    photo: e.photo || null, ts: Number(e.approveTs || e.ts || 0)});
+                    photo: e.photo || null, book: e.book || null, ts: Number(e.approveTs || e.ts || 0)});
         });
       });
     });
@@ -1584,10 +1631,11 @@
       return;
     }
     var cur = checksOf(day, t.childId)[t.id];
-    /* 사진 인증이 필요한 항목: 사진이 없으면 체크로 완료되지 않는다 → 사진 인증 창부터 열어 준다 */
+    /* 사진 인증·독서퀴즈가 필요한 항목: 사진이 없으면 체크로 완료되지 않는다 → 인증 창부터 열어 준다 */
     if(photoMissing(t, cur)){
-      photoSheet(t.id, day);
-      toast('📸 먼저 인증 사진을 올려 주세요');
+      if(bookQuizRequired(t)) bookQuizSheet(t.id, day);
+      else photoSheet(t.id, day);
+      toast(bookQuizRequired(t) ? '📖 먼저 책 표지 사진을 올려 주세요' : '📸 먼저 인증 사진을 올려 주세요');
       return;
     }
     /* 이미 완료한 항목에 사진이 있으면, 누를 때 사진을 크게 보여 준다 (체크 취소는 사진 화면에서) */
@@ -1804,8 +1852,13 @@
     var p = pendingRequests();
     var pp = pendingProofs();
     if(!p.length && !pp.length) return '대기 중인 확인이 없어요';
-    if(p.length && pp.length) return '📸 사진 ' + pp.length + '건 · 📱 보상 ' + p.length + '건 대기 중이에요';
-    if(pp.length) return '📸 사진 인증 ' + pp.length + '건 대기 중이에요';
+    var bookN = pp.filter(function(x){ return x.book; }).length;
+    if(p.length && pp.length) return (bookN ? '📸 사진·📖 독서' : '📸 사진') + ' ' + pp.length + '건 · 📱 보상 ' + p.length + '건 대기 중이에요';
+    if(pp.length){
+      if(!bookN) return '📸 사진 인증 ' + pp.length + '건 대기 중이에요';
+      if(bookN === pp.length) return '📖 독서 인증 ' + pp.length + '건 대기 중이에요';
+      return '📸 사진·📖 독서 인증 ' + pp.length + '건 대기 중이에요';
+    }
     var names = [];
     p.forEach(function(q){ var n = kid(q.childId).name; if(names.indexOf(n) < 0) names.push(n); });
     if(p.length === 1) return names[0] + ' · ' + p[0].title + ' ' + p[0].minutes + '분 신청이 대기 중이에요';
@@ -1910,25 +1963,34 @@
         list.innerHTML = ts.map(function(t){
           var entry = ck[t.id];
           var ph = entry && entry.photo;
-          var pending = proofPending(t, entry);      /* 사진 올림 · 부모 승인 대기 */
+          var pending = proofPending(t, entry);      /* 사진·독서 인증 올림 · 부모 승인 대기 */
           var on = checkVerified(t, entry);
-          var wait = photoMissing(t, entry);          /* 사진 인증 대기 */
+          var wait = photoMissing(t, entry);          /* 사진·독서 인증 대기 */
+          var bq = bookQuizRequired(t);               /* v11: 📖 독서퀴즈 항목 */
           var meta = [t.time, t.note].filter(Boolean).join(' · ');
           var tag = '';
-          if(pending) tag = '<span class="ttag">📸 승인 대기</span>';
+          if(pending) tag = '<span class="ttag">' + (bq ? '📖 승인 대기' : '📸 승인 대기') + '</span>';
+          else if(bq) tag = '<span class="ttag">📖 독서퀴즈</span>';
           else if(t.needPhoto) tag = '<span class="ttag">' + (ph ? '📷 인증' : (entry && entry.byParent ? '✅ 부모 확인' : '📷 인증')) + '</span>';
           else if(ph) tag = '<span class="ttag">📷 사진</span>';
           var photoBtn = ph
             ? '<button class="tphotobtn" data-act="view-photo" data-kid="' + c.id + '" data-day="' + day + '" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 인증 사진 크게 보기"><img src="' + esc(ph.src) + '" alt="인증 사진"></button>'
-            : '<button class="tphotobtn" data-act="photo" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 사진 인증 올리기">📷</button>';
+            : (bq
+              ? '<button class="tphotobtn" data-act="book-start" data-day="' + day + '" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 독서 인증하기">📖</button>'
+              : '<button class="tphotobtn" data-act="photo" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 사진 인증 올리기">📷</button>');
+          var waitLine = bq ? '📖 책 표지를 찍고 3문제 퀴즈를 풀면 부모님 확인 뒤 적립돼요'
+                            : '📸 사진을 올리면 부모님 확인 뒤 적립돼요';
+          var pendLine = bq
+            ? '📖 ' + (entry && entry.book && entry.book.title ? '「' + entry.book.title + '」 ' : '') + '부모님 확인을 기다리는 중' + (entry && entry.book && entry.book.score ? ' · ' + entry.book.score : '') + ' · 승인되면 +' + t.points + 'P'
+            : '📸 부모님 확인을 기다리는 중 · 승인되면 +' + t.points + 'P';
           return '<div class="task' + (on?' done':'') + (pending?' waitok':'') + (wait?' needwait':'') + '">' +
             '<button class="tmainbtn" data-act="toggle" data-id="' + t.id + '" aria-pressed="' + on + '">' +
-              '<span class="ck">' + (on ? '✓' : (pending ? '⏳' : (wait ? '📷' : ''))) + '</span>' +
+              '<span class="ck">' + (on ? '✓' : (pending ? '⏳' : (wait ? (bq ? '📖' : '📷') : ''))) + '</span>' +
               '<span class="tmain">' +
                 '<span class="ttitle">' + esc(t.title) + tag + '</span>' +
                 (meta ? '<span class="tmeta">' + esc(meta) + '</span>' : '') +
-                (wait ? '<span class="tmeta">📸 사진을 올리면 부모님 확인 뒤 적립돼요</span>' : '') +
-                (pending ? '<span class="tmeta">📸 부모님 확인을 기다리는 중 · 승인되면 +' + t.points + 'P</span>' : '') +
+                (wait ? '<span class="tmeta">' + waitLine + '</span>' : '') +
+                (pending ? '<span class="tmeta">' + esc(pendLine) + '</span>' : '') +
               '</span>' +
               '<span class="tpts">' + (pending ? '승인 대기' : (on ? '완료 +' : (wait ? '📷 +' : '+'))) + (pending ? '' : t.points + 'P') + '</span>' +
             '</button>' + photoBtn +
@@ -2382,18 +2444,28 @@
     var c = kid(kidId);
     var e = checksOf(dayKey, kidId)[taskId];
     var ph = e && e.photo;
-    if(!ph){ photoSheet(taskId, dayKey); return; }
+    var bk = e && e.book;
+    if(!ph){ bookQuizRequired(t) ? bookQuizSheet(taskId, dayKey) : photoSheet(taskId, dayKey); return; }
     var pend = proofPending(t, e);
     openSheet(
-      '<h3>📷 인증 사진</h3>' +
+      '<h3>' + (bk ? '📖 독서 인증' : '📷 인증 사진') + '</h3>' +
       '<div class="photometa"><span>' + esc(c.emoji) + ' ' + esc(c.name) + ' · ' + esc(t ? t.title : '인증 사진') + '</span>' +
         '<span>' + fmtDate(dayKey) + ' ' + fmtTime(ph.ts) + '</span></div>' +
+      (bk
+        ? '<div class="bq-book"><div class="bqt">📗 ' + esc(bk.title || '제목 없음') + '</div>' +
+            (bk.author ? '<div class="bqa">지은이 ' + esc(bk.author) + '</div>' : '') +
+            (bk.score ? '<div class="bqs">퀴즈 ' + esc(bk.score) + '</div>' : '<div class="bqa">AI 퀴즈 전 · 직접 적음</div>') +
+            (bk.memo ? '<div class="bqa">“' + esc(bk.memo) + '”</div>' : '') +
+          '</div>'
+        : '') +
       '<div class="photo-big"><img src="' + esc(ph.src) + '" alt="' + esc(t ? t.title : '') + ' 인증 사진"></div>' +
       (pend
         ? '<div class="hint" style="text-align:center;margin-bottom:10px">⏳ 부모님 확인을 기다리고 있어요. 승인되면 +' + (t ? t.points : 0) + 'P가 적립돼요.</div>'
         : '<div class="hint" style="text-align:center;margin-bottom:10px">' + (ph.mode === 'cloud' ? '☁️ 클라우드에 저장된 사진' : '이 기기에 저장된 사진') + '</div>') +
       '<div class="sheet-actions" style="margin-bottom:8px">' +
-        '<button class="btn-ghost" data-act="photo-replace" data-id="' + esc(taskId) + '" data-day="' + esc(dayKey) + '">🔄 사진 바꾸기</button>' +
+        (bk
+          ? '<button class="btn-ghost" data-act="book-start" data-id="' + esc(taskId) + '" data-day="' + esc(dayKey) + '">🔄 다시 인증하기</button>'
+          : '<button class="btn-ghost" data-act="photo-replace" data-id="' + esc(taskId) + '" data-day="' + esc(dayKey) + '">🔄 사진 바꾸기</button>') +
         '<button class="btn-ghost" style="color:#dc2626" data-act="del-photo" data-kid="' + esc(kidId) + '" data-id="' + esc(taskId) + '" data-day="' + esc(dayKey) + '">' + (pend ? '🗑 올린 사진 취소' : '🗑 사진 삭제') + '</button>' +
       '</div>' +
       '<div class="sheet-actions">' +
@@ -2545,12 +2617,19 @@
     if(!t || !e || e.status !== 'pending'){ closeModal(); render(); toast('이미 처리된 사진이에요'); return; }
     var c = kid(kidId);
     var ph = e.photo;
+    var bk = e.book;
     openSheet(
-      '<h3>📸 사진 인증 확인</h3>' +
+      '<h3>' + (bk ? '📖 독서 인증 확인' : '📸 사진 인증 확인') + '</h3>' +
       '<div class="photometa"><span>' + esc(c.emoji) + ' ' + esc(c.name) + ' · ' + esc(t.title) + '</span>' +
         '<span>' + fmtDate(dayKey) + ' ' + fmtTime(e.approveTs || e.ts || Date.now()) + '</span></div>' +
       '<div class="photo-big">' + (ph ? '<img src="' + esc(ph.src) + '" alt="' + esc(t.title) + ' 인증 사진">'
         : '<div class="hint" style="color:#e2e8f0">사진이 없어요. 다시 올려 달라고 해 주세요.</div>') + '</div>' +
+      (bk
+        ? '<div class="bq-book"><div class="bqt">📗 ' + esc(bk.title || '제목 없음') + '</div>' +
+            (bk.author ? '<div class="bqa">지은이 ' + esc(bk.author) + '</div>' : '') +
+            (bk.score ? '<div class="bqs">퀴즈 ' + esc(bk.score) + '</div>' : '<div class="bqa">AI 퀴즈 전 · 직접 적음</div>') +
+            (bk.memo ? '<div class="bqa">“' + esc(bk.memo) + '”</div>' : '') + '</div>'
+        : '') +
       '<div class="hint" style="text-align:center;margin-bottom:10px">승인하면 이 항목이 <b>완료</b>되고 <b>+' + t.points + 'P</b>가 적립돼요.</div>' +
       '<div class="sheet-actions" style="margin-bottom:8px">' +
         '<button class="btn-primary" data-act="proof-approve" data-kid="' + esc(kidId) + '" data-day="' + esc(dayKey) + '" data-id="' + esc(taskId) + '">✅ 승인</button>' +
@@ -2566,8 +2645,310 @@
     toast('사진을 준비하고 있어요…');
     compressImage(file, function(data, dim){
       if(!data){ toast('사진을 읽지 못했어요 · 다른 사진으로 해 보세요'); return; }
+      if(pend.mode === 'book'){ startBookQuiz(pend.taskId, pend.dayKey, data, dim); return; }
       attachPhoto(pend.taskId, pend.dayKey, data, dim);
     });
+  }
+
+  /* ═══════════ 📖 v11: 독서 인증 (책 표지 사진 → AI 제목·퀴즈 → 승인 대기) ═══════════
+     · 아이가 책 표지를 찍으면 Supabase Edge Function(book-quiz)이 제목·저자를 읽고 3문제를 만든다
+     · 3문제 중 2문제 이상 맞히면 v10 사진 인증처럼 '승인 대기'로 올라가고, 부모 승인 뒤 적립된다
+     · AI가 아직 준비되지 않았으면(404/500/키 없음/네트워크) 책 제목 + 한 줄로 대신 올리는 fallback */
+  var BOOK_FN_PATH = '/functions/v1/book-quiz';
+  var BOOK_MIN_CORRECT = 2;            /* 3문제 중 2문제 이상이면 통과 */
+  function bookFnUrl(){ return cloudBase() + BOOK_FN_PATH; }
+  /* 아이 학년 '6학년' → '초6' (Edge Function에 넘기는 값) */
+  function gradeFor(c){
+    var m = String((c && c.grade) || '').match(/(\d+)/);
+    return m ? ('초' + parseInt(m[1], 10)) : '';
+  }
+  function bookDataUrl(){ return ui.bookDraft ? ui.bookDraft.photo : ''; }
+  function bookBase64(dataUrl){
+    var s = String(dataUrl || '');
+    var i = s.indexOf(',');
+    return i >= 0 ? s.slice(i + 1) : '';
+  }
+  /* Edge Function 응답 정리: 4지선다 3문제만 남긴다 (형식이 어긋난 문제는 버린다) */
+  function bookQuestions(raw){
+    var out = [];
+    (Array.isArray(raw) ? raw : []).forEach(function(q){
+      if(!q || typeof q !== 'object') return;
+      var text = String(q.question || '').trim();
+      var ch = Array.isArray(q.choices) ? q.choices.map(function(x){ return String(x == null ? '' : x).trim(); }).slice(0, 4) : [];
+      var ans = parseInt(q.answerIndex, 10);
+      if(!text || ch.length !== 4 || ch.filter(Boolean).length !== 4 || !(ans >= 0 && ans <= 3)) return;
+      out.push({question: text, choices: ch, answerIndex: ans, explanation: String(q.explanation || '').trim()});
+    });
+    return out.slice(0, 3);
+  }
+
+  /* ① 책 표지 사진 올리기 */
+  function bookQuizSheet(taskId, dayKey){
+    var t = findTask(taskId);
+    if(!t) return;
+    var c = kid(t.childId);
+    if(kidLocked(c.id)){ toast('먼저 ' + c.name + '의 비밀번호를 넣어 주세요'); return; }
+    var day = dayKey || selKey();
+    ui.pendingPhoto = {taskId: taskId, dayKey: day, mode: 'book'};
+    openSheet(
+      '<h3>📖 독서 인증</h3>' +
+      '<div class="sub">' + esc(c.emoji) + ' ' + esc(c.name) + ' · ' + esc(t.title) + '<br>' +
+        fmtDate(day) + (ui.dayOffset < 0 ? ' (' + DAY_LABELS[-ui.dayOffset] + ')' : '') + ' 항목이에요. 읽은 책의 <b>표지가 잘 보이게</b> 사진을 찍어 주세요.<br>AI가 책 제목을 읽고 3문제 퀴즈를 내 줘요.</div>' +
+      '<div class="photobtns">' +
+        '<button class="btn-primary" data-act="photo-cam">📷 사진 찍기</button>' +
+        '<button class="btn-ghost" data-act="photo-album">🖼 앨범에서 고르기</button>' +
+      '</div>' +
+      '<div class="hint" style="margin-top:10px;text-align:center;line-height:1.6">사진은 기기에서 최대 ' + PHOTO_MAX + 'px로 줄여 저장해요.<br>3문제 중 <b>2문제 이상</b> 맞히면 부모님 확인(승인) 뒤에 ' + t.points + 'P가 적립돼요.</div>' +
+      '<div class="sheet-actions" style="margin-top:12px"><button class="btn-ghost" data-act="close-modal">닫기</button></div>'
+    );
+  }
+
+  /* ② 사진이 올러가면 AI에게 보낸다 */
+  function startBookQuiz(taskId, dayKey, dataUrl, dim){
+    var t = findTask(taskId);
+    if(!t) return;
+    var c = kid(t.childId);
+    var d = {taskId: taskId, dayKey: dayKey || selKey(), photo: dataUrl, dim: dim || null,
+             title: '', author: '', questions: [], answers: [], correct: 0, phase: 'loading'};
+    ui.bookDraft = d;
+    ui.pendingPhoto = null;
+    bookLoadingSheet(t, c);
+    bookFetch(t, c, '').then(function(res){
+      if(ui.bookDraft !== d) return;          /* 창을 닫았으면 버린다 */
+      bookQuizReady(res.title, res.author, res.questions);
+    }).catch(function(){
+      if(ui.bookDraft !== d) return;
+      bookFallbackSheet();
+    });
+  }
+
+  function bookLoadingSheet(t, c){
+    openSheet(
+      '<h3>📖 독서 인증</h3>' +
+      '<div class="photometa"><span>' + esc(c.emoji) + ' ' + esc(c.name) + ' · ' + esc(t.title) + '</span><span>' + fmtDate(ui.bookDraft.dayKey) + '</span></div>' +
+      '<div class="bq-cover"><img src="' + esc(bookDataUrl()) + '" alt="책 표지 사진"></div>' +
+      '<div class="bq-spin"><div class="bqe">🔎📚</div><div class="bqs-text">AI가 책 표지를 읽고 있어요…</div>' +
+        '<div class="bqs-sub">제목을 찾고 ' + esc(c.name) + '에게 맞는 3문제를 만들고 있어요<br>(10~20초 걸릴 수 있어요)</div>' +
+        '<div class="bq-dots"><i></i><i></i><i></i></div></div>' +
+      '<div class="sheet-actions"><button class="btn-ghost" data-act="close-modal">닫기</button></div>'
+    );
+  }
+
+  function bookFetch(t, c, hint){
+    if(!cloudReady()) return Promise.reject(new Error('no-cloud'));
+    var d = ui.bookDraft;
+    if(!d) return Promise.reject(new Error('no-draft'));
+    var body = {imageBase64: bookBase64(d.photo), mimeType: 'image/jpeg', kidName: c.name, grade: gradeFor(c)};
+    if(hint) body.bookTitleHint = hint;
+    return fetch(bookFnUrl(), {
+      method: 'POST',
+      headers: cloudHdrs({'Content-Type': 'application/json'}),
+      body: JSON.stringify(body)
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function(txt){
+      var j = null;
+      try{ j = JSON.parse(txt); }catch(e){ throw new Error('bad-json'); }
+      var qs = bookQuestions(j && j.questions);
+      if(!j || typeof j !== 'object' || !qs.length) throw new Error('no-questions');
+      return {title: String(j.title || '').trim().slice(0, 40), author: String(j.author || '').trim().slice(0, 40), questions: qs};
+    });
+  }
+
+  /* ③ 인식된 제목·저자 확인 + 3문제 퀴즈 */
+  function bookQuizReady(title, author, questions){
+    var d = ui.bookDraft;
+    if(!d) return;
+    d.title = title || '';
+    d.author = author || '';
+    d.questions = questions || [];
+    d.answers = [];
+    d.correct = 0;
+    d.phase = 'quiz';
+    bookQuizRender();
+  }
+
+  function bookQuizRender(){
+    var d = ui.bookDraft;
+    if(!d) return;
+    var t = findTask(d.taskId);
+    if(!t) return;
+    var c = kid(t.childId);
+    var qs = d.questions;
+    var qhtml = qs.map(function(q, qi){
+      var ch = q.choices.map(function(x, ci){
+        var on = d.answers[qi] === ci;
+        return '<button class="bq-choice' + (on ? ' on' : '') + '" data-act="bq-pick" data-q="' + qi + '" data-i="' + ci + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="bqc">' + (on ? '✓' : '') + '</span><span>' + esc(x) + '</span></button>';
+      }).join('');
+      return '<div class="bq-q" data-bq-q="' + qi + '">' +
+        '<span class="bq-qn">문제 ' + (qi + 1) + '</span>' +
+        '<div class="bq-qt">' + esc(q.question) + '</div>' + ch + '</div>';
+    }).join('');
+    var answered = d.answers.filter(function(x){ return typeof x === 'number'; }).length;
+    openSheet(
+      '<h3>📖 독서 인증</h3>' +
+      '<div class="photometa"><span>' + esc(c.emoji) + ' ' + esc(c.name) + ' · ' + esc(t.title) + '</span><span>' + fmtDate(d.dayKey) + '</span></div>' +
+      '<div class="bq-cover"><img src="' + esc(bookDataUrl()) + '" alt="책 표지 사진"></div>' +
+      '<div class="bq-book"><div class="bqt">📗 ' + esc(d.title || '제목을 찾지 못했어요') + '</div>' +
+        (d.author ? '<div class="bqa">지은이 ' + esc(d.author) + '</div>' : '') + '</div>' +
+      '<label class="field"><span>책 제목이 다르면 고쳐 주세요</span><input id="bq-title" type="text" maxlength="40" value="' + esc(d.title) + '"></label>' +
+      '<button class="btn-ghost" style="margin-bottom:12px" data-act="bq-regen">🔄 퀴즈 다시 만들기</button>' +
+      '<div class="hint" style="text-align:left;margin-bottom:9px">3문제 중 <b>2문제 이상</b> 맞히면 부모님 확인 뒤 적립돼요.</div>' +
+      qhtml +
+      '<button class="btn-primary" style="margin-top:4px" data-act="bq-submit">정답 확인 (' + answered + '/' + qs.length + ')</button>' +
+      '<div class="sheet-actions" style="margin-top:8px"><button class="btn-ghost" data-act="close-modal">나중에 하기</button></div>'
+    );
+  }
+
+  function bookPick(qi, ci){
+    var d = ui.bookDraft;
+    if(!d || !d.questions[qi]) return;
+    d.answers[qi] = ci;
+    var btns = document.querySelectorAll('[data-act="bq-pick"][data-q="' + qi + '"]');
+    for(var i=0;i<btns.length;i++){
+      var on = parseInt(btns[i].getAttribute('data-i'), 10) === ci;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      var ck = btns[i].querySelector('.bqc');
+      if(ck) ck.textContent = on ? '✓' : '';
+    }
+    var sub = document.querySelector('[data-act="bq-submit"]');
+    if(sub){
+      var n = d.answers.filter(function(x){ return typeof x === 'number'; }).length;
+      sub.textContent = '정답 확인 (' + n + '/' + d.questions.length + ')';
+    }
+  }
+
+  /* ④ 정답 확인: 2문제 이상이면 통과 → 승인 대기로 올리고, 아니면 다시 풀기 */
+  function bookSubmit(){
+    var d = ui.bookDraft;
+    if(!d || !d.questions.length) return;
+    var titleEl = document.getElementById('bq-title');
+    if(titleEl) d.title = (titleEl.value || '').trim().slice(0, 40);
+    var answered = d.answers.filter(function(x){ return typeof x === 'number'; }).length;
+    if(answered < d.questions.length){ toast('문제 ' + d.questions.length + '개를 모두 골라 주세요'); return; }
+    var correct = 0;
+    d.questions.forEach(function(q, i){ if(d.answers[i] === q.answerIndex) correct++; });
+    d.correct = correct;
+    if(correct >= BOOK_MIN_CORRECT){ finishBookQuiz({ai: true, memo: ''}); return; }
+    bookResultSheet(correct, d.questions.length);
+  }
+
+  function bookResultSheet(correct, total){
+    openSheet(
+      '<h3>📖 독서 인증</h3>' +
+      '<div class="bq-score no">' + correct + '/' + total + '점 · 아쉬워요!<br>2문제 이상 맞혀야 해요.</div>' +
+      '<div class="hint" style="text-align:center;margin-bottom:12px;line-height:1.6">책을 한 번 더 넘겨보고 다시 풀어 보세요.<br>문제가 책과 맞지 않으면 새로 만들어 볼 수도 있어요.</div>' +
+      '<div class="sheet-actions" style="margin-bottom:8px">' +
+        '<button class="btn-primary" data-act="bq-retry">🔁 다시 풀기</button>' +
+        '<button class="btn-ghost" data-act="bq-regen">🔄 퀴즈 다시 만들기</button>' +
+      '</div>' +
+      '<div class="sheet-actions"><button class="btn-ghost" data-act="close-modal">나중에 하기</button></div>'
+    );
+  }
+
+  /* 제목을 고쳤으면 그 제목을 힌트로 다시 만든다 */
+  function bookRegen(){
+    var d = ui.bookDraft;
+    if(!d) return;
+    var titleEl = document.getElementById('bq-title');
+    var hint = titleEl ? (titleEl.value || '').trim().slice(0, 40) : d.title;
+    var t = findTask(d.taskId), c = kid(t.childId);
+    if(!hint){ toast('책 제목을 적은 뒤 다시 만들어 주세요'); return; }
+    d.title = hint;
+    d.phase = 'loading';
+    bookLoadingSheet(t, c);
+    bookFetch(t, c, hint).then(function(res){
+      if(ui.bookDraft !== d) return;
+      bookQuizReady(res.title || hint, res.author, res.questions);
+    }).catch(function(){
+      if(ui.bookDraft !== d) return;
+      bookFallbackSheet();
+    });
+  }
+
+  /* ⑤ AI 연결 전 안전한 대체: 책 제목 + 기억나는 내용 한 줄 */
+  function bookFallbackSheet(){
+    var d = ui.bookDraft;
+    if(!d) return;
+    var t = findTask(d.taskId), c = kid(t.childId);
+    d.phase = 'fallback';
+    openSheet(
+      '<h3>📖 독서 인증</h3>' +
+      '<div class="photometa"><span>' + esc(c.emoji) + ' ' + esc(c.name) + ' · ' + esc(t.title) + '</span><span>' + fmtDate(d.dayKey) + '</span></div>' +
+      '<div class="bq-cover"><img src="' + esc(bookDataUrl()) + '" alt="책 표지 사진"></div>' +
+      '<div class="bq-note">🤖 AI 퀴즈 연결이 아직 완료되지 않았어요.<br>괜찮아요 — 책 제목과 기억나는 내용을 한 줄로 적어서 올리면 부모님이 확인해 줄 수 있어요.</div>' +
+      '<label class="field"><span>📗 책 제목</span><input id="bq-fb-title" type="text" maxlength="40" placeholder="예: 해리 포터와 마법사의 돌" value="' + esc(d.title || '') + '"></label>' +
+      '<label class="field"><span>기억나는 내용 한 줄 (선택)</span><input id="bq-fb-memo" type="text" maxlength="60" placeholder="예: 주인공이 마법 학교에 가서 친구를 사귀었어요"></label>' +
+      '<button class="btn-primary" data-act="bq-fb-submit">이대로 올리기</button>' +
+      '<div class="sheet-actions" style="margin-top:8px">' +
+        '<button class="btn-ghost" data-act="bq-regen">🔄 AI 퀴즈 다시 시도</button>' +
+        '<button class="btn-ghost" data-act="close-modal">나중에 하기</button>' +
+      '</div>'
+    );
+  }
+
+  function bookFallbackSubmit(){
+    var d = ui.bookDraft;
+    if(!d) return;
+    var te = document.getElementById('bq-fb-title');
+    var me = document.getElementById('bq-fb-memo');
+    var title = te ? (te.value || '').trim() : '';
+    if(!title){ toast('책 제목을 적어 주세요'); return; }
+    d.title = title.slice(0, 40);
+    finishBookQuiz({ai: false, memo: me ? (me.value || '').trim().slice(0, 80) : ''});
+  }
+
+  /* 통과한 독서 인증을 v10 사진 인증과 같은 '승인 대기'로 올린다 (사진 + 책 제목 + 퀴즈 점수) */
+  function finishBookQuiz(opt){
+    var d = ui.bookDraft;
+    if(!d) return;
+    var t = findTask(d.taskId);
+    if(!t) return;
+    var cid = t.childId, day = d.dayKey;
+    if(kidLocked(cid)){ toast('먼저 비밀번호를 넣어 주세요'); return; }
+    var bucket = ensureBucket(day, cid);
+    var entry = bucket[t.id];
+    if(!entry || entry.status !== 'pending'){
+      entry = {ts: Date.now(), approveTs: Date.now(), status: 'pending'};
+      bucket[t.id] = entry;
+    }
+    entry.photo = {src: d.photo, ts: Date.now(), w: (d.dim && d.dim.w) || 0, h: (d.dim && d.dim.h) || 0, mode: 'local'};
+    delete entry.byParent;
+    entry.book = {
+      title: d.title || '',
+      author: d.author || '',
+      correct: (opt && opt.ai) ? (d.correct || 0) : 0,
+      total: (opt && opt.ai) ? d.questions.length : 0,
+      score: (opt && opt.ai) ? ((d.correct || 0) + '/' + d.questions.length + '점') : '',
+      fallback: !(opt && opt.ai),
+      memo: (opt && opt.memo) || ''
+    };
+    refreshSnapshot(day, cid);
+    state.updatedAt = Date.now();
+    var dataUrl = d.photo;
+    ui.bookDraft = null;
+    ui.pendingPhoto = null;
+    save(); closeModal(); render();
+    chime(false); vibrate(18);
+    toast('📖 독서 인증을 올렸어요 · 부모님 확인(승인)을 기다려요');
+    if(cloudReady() && cloudCfg().verified && !cloudCfg().needsSetup){
+      var path = cid + '/' + day + '/' + t.id + '-' + Date.now() + '.jpg';
+      cloudUploadPhoto(dataUrl, path).then(function(url){
+        if(!url) return;
+        var b2 = (state.checks[day] && state.checks[day][cid]) || {};
+        var en = b2[t.id];
+        if(en && en.photo && en.photo.src === dataUrl){
+          en.photo.src = url;
+          en.photo.mode = 'cloud';
+          en.photo.path = path;
+          save();
+          if(ui.view === 'today' || ui.view === 'parent') render();
+        }
+      });
+    }
   }
 
   function attachPhoto(taskId, dayKey, dataUrl, dim){
@@ -3039,7 +3420,8 @@
       var ph = e && e.photo;
       var pend = proofPending(t, e);        /* v10: 아이가 올린 사진이 승인 대기 */
       var flag = '';
-      if(pend) flag = '📸 승인 대기';
+      if(pend) flag = t.bookQuiz ? '📖 승인 대기' : '📸 승인 대기';
+      else if(t.bookQuiz) flag = ph ? '📖 인증함' : '📖 독서퀴즈';
       else if(photoRequired(t)) flag = ph ? '📷 사진 있음' : (e && e.byParent ? '✅ 부모 확인 완료' : '📷 사진 없음');
       return '<div class="prow pcheck' + (on?' on':'') + '">' +
         '<div style="flex:1;min-width:0">' +
@@ -3104,7 +3486,8 @@
   /* 📸 부모 모드 사진 인증 승인 목록 (아이·날짜·할 일·예정 포인트·사진·승인/반려) */
   function proofApproveHTML(){
     var list = pendingProofs();
-    var head = '<div class="sec-head" style="padding:0;margin-bottom:8px"><div class="sec-title">📸 사진 인증 승인</div>' +
+    var hasBook = list.some(function(x){ return !!x.book; });
+    var head = '<div class="sec-head" style="padding:0;margin-bottom:8px"><div class="sec-title">' + (hasBook ? '📸 사진 · 📖 독서 인증 승인' : '📸 사진 인증 승인') + '</div>' +
       '<span class="sec-note">' + (list.length ? '대기 ' + list.length + '건 · +' + pendingProofPoints() + 'P' : '대기 없음') + '</span></div>';
     if(!list.length){
       return head + '<div class="hint" style="text-align:center;padding:6px 0">지금은 확인할 사진이 없어요. 아이가 사진을 올리면 여기에서 승인·반려할 수 있어요.</div>';
@@ -3115,9 +3498,14 @@
       var attrs = ' data-kid="' + esc(x.kidId) + '" data-day="' + esc(x.dayKey) + '" data-id="' + esc(x.taskId) + '"';
       return '<div class="reqrow pending proofrow" data-proof="' + esc(x.dayKey + '/' + x.kidId + '/' + x.taskId) + '">' +
         '<div class="req-top"><span class="req-kid">' + esc(c.emoji) + ' ' + esc(c.name) + '</span>' +
-          '<span class="req-state pending">승인 대기</span></div>' +
+          '<span class="req-state pending">' + (x.book ? '📖 독서 인증 대기' : '사진 인증 대기') + '</span></div>' +
         '<div class="req-title">' + esc(x.title) + ' · <b>+' + x.points + 'P</b></div>' +
         '<div class="req-meta">' + fmtDate(x.dayKey) + ' ' + dayLabelOf(x.dayKey) + ' · ' + fmtTime(x.ts) + ' 올림</div>' +
+        (x.book
+          ? '<div class="bq-tagline">📖 ' + esc(x.book.title || '제목 없음') +
+              (x.book.score ? ' · 퀴즈 <b>' + esc(x.book.score) + '</b>' : ' · 제목·내용 직접 적음') +
+              (x.book.memo ? '<br>“' + esc(x.book.memo) + '”' : '') + '</div>'
+          : '') +
         '<div class="proofbody">' +
           (ph && ph.src
             ? '<button class="proofthumb" data-act="proof-view"' + attrs + ' aria-label="' + esc(x.title) + ' 인증 사진 크게 보기">' +
@@ -3262,7 +3650,7 @@
       return '<div class="prow">' +
         '<div style="flex:1;min-width:0">' +
           '<div class="pin-name">' + esc(t.title) + '</div>' +
-          '<div class="pin-meta">' + esc([t.time, t.note, '+' + t.points + 'P', t.needPhoto ? '📷 사진 인증 필요' : ''].filter(Boolean).join(' · ')) + '</div>' +
+          '<div class="pin-meta">' + esc([t.time, t.note, '+' + t.points + 'P', t.bookQuiz ? '📖 독서퀴즈' : (t.needPhoto ? '📷 사진 인증 필요' : '')].filter(Boolean).join(' · ')) + '</div>' +
         '</div>' +
         '<button class="mini" data-act="edit-task" data-id="' + t.id + '">수정</button>' +
         '<button class="mini warn" data-act="del-task" data-id="' + t.id + '">삭제</button>' +
@@ -3493,6 +3881,11 @@
         '<input id="f-needphoto" type="checkbox" style="width:20px;height:20px;min-height:20px;flex:none;padding:0"' + (task.needPhoto ? ' checked' : '') + '>' +
         '<span style="margin:0;font-size:13px;font-weight:700;color:var(--ink-2)">📷 사진 인증 필요 <span style="font-weight:600;color:var(--ink-3)">(사진을 올려야 완료)</span></span>' +
       '</label>' +
+      '<label class="field" style="display:flex;align-items:center;gap:9px;background:#fbfcfe;border:1.5px solid #e6e9f0;border-radius:13px;padding:11px 12px">' +
+        '<input id="f-bookquiz" type="checkbox" style="width:20px;height:20px;min-height:20px;flex:none;padding:0"' + (task.bookQuiz ? ' checked' : '') + '>' +
+        '<span style="margin:0;font-size:13px;font-weight:700;color:var(--ink-2)">📖 독서퀴즈 <span style="font-weight:600;color:var(--ink-3)">(책 표지 사진 + 3문제 퀴즈)</span></span>' +
+      '</label>' +
+      '<div class="hint" style="margin:-4px 0 10px;line-height:1.6">독서퀴즈를 켜면 아이가 <b>책 표지 사진</b>을 올리고 AI가 낸 <b>3문제 중 2문제 이상</b>을 맞혀야 해요. 통과하면 부모님 승인 뒤에 적립돼요.</div>' +
       '<div class="sheet-actions">' +
         '<button class="btn-ghost" data-act="close-modal">취소</button>' +
         '<button class="btn-primary" data-act="save-task" data-id="' + (isNew ? '' : task.id) + '">' + (isNew ? '추가하기' : '저장') + '</button>' +
@@ -3508,16 +3901,17 @@
     var time = document.getElementById('f-time').value || '';
     var note = (document.getElementById('f-note').value || '').trim();
     var needPhoto = !!(document.getElementById('f-needphoto') && document.getElementById('f-needphoto').checked);
+    var bookQuiz = !!(document.getElementById('f-bookquiz') && document.getElementById('f-bookquiz').checked);
     if(id){
-      var wasNeedPhoto = false;
+      var wasNeedPhoto = false, wasBookQuiz = false;
       state.tasks.forEach(function(t){
-        if(t.id===id){ wasNeedPhoto = !!t.needPhoto; t.title=title; t.points=points; t.childId=childId; t.time=time; t.note=note; t.needPhoto=needPhoto; }
+        if(t.id===id){ wasNeedPhoto = !!t.needPhoto; wasBookQuiz = !!t.bookQuiz; t.title=title; t.points=points; t.childId=childId; t.time=time; t.note=note; t.needPhoto=needPhoto; t.bookQuiz=bookQuiz; }
       });
-      /* 사진 인증 필요를 켜면, 사진 없이 완료돼 있던 오늘·어제·그저께 체크를 되돌린다 */
-      var dropped = (needPhoto && !wasNeedPhoto) ? reconcilePhotoChecks() : 0;
+      /* 사진 인증·독서퀴즈를 새로 켜면, 사진 없이 완료돼 있던 오늘·어제·그저께 체크를 되돌린다 */
+      var dropped = ((needPhoto && !wasNeedPhoto) || (bookQuiz && !wasBookQuiz)) ? reconcilePhotoChecks() : 0;
       toast('계획을 수정했어요' + (dropped ? ' · 사진이 없던 ' + dropped + '개 체크를 완료에서 되돌렸어요' : ''));
     } else {
-      state.tasks.push({id:uid(), childId:childId, title:title, time:time, note:note, points:points, order:state.tasks.length, needPhoto:needPhoto});
+      state.tasks.push({id:uid(), childId:childId, title:title, time:time, note:note, points:points, order:state.tasks.length, needPhoto:needPhoto, bookQuiz:bookQuiz});
       toast('계획을 추가했어요');
     }
     ui.manageKid = childId;
@@ -3750,6 +4144,24 @@
       case 'photo':
         photoSheet(id, selKey());
         break;
+      case 'book-start':
+        bookQuizSheet(id, el.getAttribute('data-day') || selKey());
+        break;
+      case 'bq-pick':
+        bookPick(parseInt(el.getAttribute('data-q'), 10) || 0, parseInt(el.getAttribute('data-i'), 10) || 0);
+        break;
+      case 'bq-submit':
+        bookSubmit();
+        break;
+      case 'bq-retry':
+        if(ui.bookDraft){ ui.bookDraft.answers = []; ui.bookDraft.correct = 0; bookQuizRender(); }
+        break;
+      case 'bq-regen':
+        bookRegen();
+        break;
+      case 'bq-fb-submit':
+        bookFallbackSubmit();
+        break;
       case 'view-photo':
         openPhotoView(el.getAttribute('data-kid'), el.getAttribute('data-day'), id);
         break;
@@ -3865,10 +4277,11 @@
         break;
       case 'close-modal':
         ui.pcheckSheet = null;
+        ui.bookDraft = null;      /* v11: 다기 전에 닫으면 AI 응답이 와도 창을 다시 열지 않는다 */
         closeModal();
         break;
       case 'backdrop':
-        if(ev.target === el){ ui.pcheckSheet = null; closeModal(); }
+        if(ev.target === el){ ui.pcheckSheet = null; ui.bookDraft = null; closeModal(); }
         break;
       case 'confirm-yes':
         if(ui.modalConfirm){ var fn = ui.modalConfirm; ui.modalConfirm = null; fn(); }
