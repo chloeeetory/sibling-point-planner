@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- 삼남매 포인트 플래너 v11 (2026-11-30)
+<!-- 삼남매 포인트 플래너 v12 (2026-12-08)
+     · 🔤 영단어 시험: 브릭스 보카 900 30유닛 600단어 — 하루 20단어, 1일차 뜻 고르기 → 2일차 스펠링 쓰기, 15개 이상 통과
      · 📖 독서 인증: 부모가 항목에 '독서퀴즈'를 켜면, 아이가 책 표지 사진을 올리고 AI가 읽은 제목으로 3문제 퀴즈를 풀어 2문제 이상 맞히면 '승인 대기'로 올라간다
      · AI(책 표지 읽기·퀴즈 만들기) 연결 전에는 책 제목 + 기억나는 내용 한 줄로 대신 올리는 안전한 대체 제출
      · 📸 사진 인증: 아이가 사진을 올리면 '승인 대기'로 두고, 부모가 승인해야 완료·포인트 적립 (반려하면 다시 올리기)
@@ -177,6 +178,9 @@
   }
   .tphotobtn:active{background:var(--soft)}
   .tphotobtn img{width:42px;height:42px;border-radius:10px;object-fit:cover;display:block;box-shadow:var(--shadow-sm)}
+  .tphotobtn .tvq{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1}
+  .tphotobtn .tvq span{font-size:16px}
+  .tphotobtn .tvq b{font-size:9.5px;font-weight:900;color:var(--c)}
   .task .ttag{display:inline-block;font-size:10px;font-weight:800;color:var(--c);background:var(--soft);border-radius:7px;padding:1px 5px;margin-left:5px;vertical-align:1px;white-space:nowrap}
   .task .ck{
     width:28px;height:28px;border-radius:10px;border:2.5px solid #dde2ea;flex:none;
@@ -288,6 +292,37 @@
   .bq-dots i:nth-child(2){animation-delay:.16s}
   .bq-dots i:nth-child(3){animation-delay:.32s}
   @keyframes bqbeat{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+  /* v12: 🔤 브릭스 보카 900 단어시험 */
+  .vq-bar{height:8px;border-radius:6px;background:#eef2f9;overflow:hidden;margin:8px 0 4px}
+  .vq-bar i{display:block;height:100%;background:linear-gradient(90deg,#2f6bf0,#7cb0ff);border-radius:6px;transition:width .2s ease}
+  .vq-count{font-size:11.5px;font-weight:800;color:var(--ink-3);text-align:right}
+  .vq-count b{color:#2f6bf0}
+  .vq-word{text-align:center;font-size:30px;font-weight:900;letter-spacing:-.02em;margin:14px 0 2px;word-break:break-word}
+  .vq-word.vq-mean{font-size:24px;line-height:1.35}
+  .vq-ask{text-align:center;font-size:12px;font-weight:800;color:var(--ink-3);margin-bottom:12px}
+  .vq-choices{display:flex;flex-direction:column;gap:8px}
+  .vq-choice{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1.5px solid #eef1f7;background:#fbfcfe;border-radius:14px;padding:11px 12px;font-size:13.5px;font-weight:700;color:var(--ink-2);line-height:1.4;font-family:inherit;cursor:pointer;word-break:keep-all}
+  .vq-choice .vqi{flex:none;width:20px;height:20px;border-radius:50%;background:#eef2f9;color:#64748b;font-size:10.5px;font-weight:900;display:grid;place-items:center}
+  .vq-choice.on{border-color:#2f6bf0;background:#eef4ff;color:var(--ink)}
+  .vq-choice.on .vqi{background:#2f6bf0;color:#fff}
+  .vq-choice:active{transform:scale(.99)}
+  .vq-input{width:100%;min-height:52px;border:1.5px solid #dbe3ef;border-radius:14px;padding:0 14px;font-size:20px;font-weight:800;text-align:center;letter-spacing:.02em;background:#fff}
+  .vq-input:focus{outline:none;border-color:#2f6bf0;box-shadow:0 0 0 3px rgba(47,107,240,.12)}
+  .vq-score{text-align:center;font-size:21px;font-weight:900;border-radius:16px;padding:14px;margin:12px 0 10px;letter-spacing:-.02em}
+  .vq-score.ok{background:#eefaf3;color:#15803d;border:1.5px solid #bbf7d0}
+  .vq-score.no{background:#fff7ed;color:#b45309;border:1.5px solid #fed7aa}
+  .vq-note{font-size:12.5px;font-weight:700;border-radius:14px;padding:10px 12px;line-height:1.6;word-break:keep-all}
+  .vq-note.ok{background:#f2fbf6;color:#166534;border:1.5px solid #d7f2e3}
+  .vq-note.no{background:#fffaf3;color:#9a3412;border:1.5px solid #fde8c8}
+  .vq-wrong{margin-top:10px;border:1.5px solid #eef1f7;border-radius:14px;padding:8px 10px}
+  .vq-wh{font-size:11.5px;font-weight:900;color:#b91c1c;margin-bottom:6px}
+  .vqw{padding:6px 0;border-top:1px dashed #eef1f7}
+  .vqw:first-of-type{border-top:0}
+  .vqwt{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .vqwt b{font-size:14px;letter-spacing:-.01em}
+  .vqwt span{font-size:12px;font-weight:700;color:var(--ink-2)}
+  .vqwm{font-size:11.5px;font-weight:700;color:#b91c1c;margin-top:2px}
   .reqrow:last-child{margin-bottom:0}
   .req-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .req-kid{font-size:13px;font-weight:800;letter-spacing:-.02em}
@@ -831,7 +866,7 @@
     var tasks = [];
     var order = 0;
     function mk(childId, title, time, note, points){
-      tasks.push({id:uid(), childId:childId, title:title, time:time, note:note, points:points, order:order++, needPhoto:false, bookQuiz:false});
+      tasks.push({id:uid(), childId:childId, title:title, time:time, note:note, points:points, order:order++, needPhoto:false, bookQuiz:false, vocab:false});
     }
     // 지민 (6학년)
     mk('jimin','학교 숙제','16:00','알림장 확인하고 하기',10);
@@ -870,6 +905,8 @@
       requests: [],
       ledger: [],
       checks: {},
+      /* v12: 🔤 영단어 시험 진행 (아이별 {unit, step, step1Day, finished, history}) */
+      vocab: {},
       /* 진행도 스냅샷: { 'YYYY-MM-DD': { 아이id: {done,total,pct,points,items,updatedAt} } }
          그날 체크한 상태를 그대로 복사해 두어, 나중에 항목을 수정·삭제해도 지난 주·달 기록이 바뀌지 않는다. */
       snapshots: {},
@@ -976,6 +1013,7 @@
       t.note = t.note || '';
       t.needPhoto = !!t.needPhoto;
       t.bookQuiz = !!t.bookQuiz;    /* v11: 📖 독서 인증(책 표지 사진 + AI 3문제 퀴즈) */
+      t.vocab = !!t.vocab;          /* v12: 🔤 영단어 시험(브릭스 보카 900) */
       if(!s.children.some(function(c){ return c.id === t.childId; })) t.childId = s.children[0].id;
       return t;
     });
@@ -1021,6 +1059,28 @@
       e.type = e.type || (e.amount >= 0 ? 'earn' : 'penalty');
       e.memo = e.memo || '';
       return e;
+    });
+    /* v12: 🔤 영단어 시험 진행 정리 — 없는 아이는 버리고, Unit·단계·통과한 날을 다듬는다 */
+    if(!s.vocab || typeof s.vocab !== 'object') s.vocab = {};
+    Object.keys(s.vocab).forEach(function(id){
+      if(!s.children.some(function(c){ return c.id === id; })){ delete s.vocab[id]; return; }
+      var vp = s.vocab[id];
+      if(!vp || typeof vp !== 'object'){ delete s.vocab[id]; return; }
+      vp.unit = clamp(parseInt(vp.unit,10) || 1, 1, 30);
+      vp.step = (parseInt(vp.step,10) === 2) ? 2 : 1;
+      vp.step1Day = /^\d{4}-\d{2}-\d{2}$/.test(vp.step1Day || '') ? vp.step1Day : '';
+      vp.finished = !!vp.finished;
+      vp.history = Array.isArray(vp.history) ? vp.history.filter(function(h){ return h && typeof h === 'object'; }).slice(0,40).map(function(h){
+        h.unit = clamp(parseInt(h.unit,10) || 1, 1, 30);
+        h.step = (parseInt(h.step,10) === 2) ? 2 : 1;
+        h.day = /^\d{4}-\d{2}-\d{2}$/.test(h.day || '') ? h.day : '';
+        h.correct = Math.max(0, parseInt(h.correct,10) || 0);
+        h.total = Math.max(0, parseInt(h.total,10) || 0);
+        h.pass = !!h.pass;
+        h.ts = typeof h.ts === 'number' ? h.ts : 0;
+        h.wrong = Array.isArray(h.wrong) ? h.wrong.filter(function(w){ return typeof w === 'string'; }).slice(0,20) : [];
+        return h;
+      }) : [];
     });
     normalizeSnapshots(s);     /* v3: 진행도 스냅샷 정리 · 없는 지난 날은 기록에서 되살린다 */
     normalizeChecks(s);        /* v4: 체크 기록 · 인증 사진 구조 정리 */
@@ -1631,6 +1691,8 @@
       return;
     }
     var cur = checksOf(day, t.childId)[t.id];
+    /* v12: 🔤 단어시험 항목은 시험을 통과해야 완료된다 (오늘 이미 통과했으면 결과만 보여 준다) */
+    if(vocabRequired(t)){ vocabSheet(t.id, day); return; }
     /* 사진 인증·독서퀴즈가 필요한 항목: 사진이 없으면 체크로 완료되지 않는다 → 인증 창부터 열어 준다 */
     if(photoMissing(t, cur)){
       if(bookQuizRequired(t)) bookQuizSheet(t.id, day);
@@ -1650,6 +1712,8 @@
     if(kidLocked(kidId)){ toast('먼저 비밀번호를 넣어 주세요'); return; }
     var bucket = ensureBucket(day, kidId);
     if(bucket[taskId]) return;                       /* 중복 적립 방지 */
+    /* v12: 🔤 단어시험은 시험 통과(vocabGrade)로만 완료된다 (부모가 직접 완료할 때만 예외) */
+    if(vocabRequired(t) && !(opts && (opts.byVocab || opts.byParent))){ vocabSheet(taskId, day); return; }
     /* 방어: 사진 인증이 필요한 항목은 사진 없이 적립되지 않는다 (부모 모드에서 직접 완료한 byParent 만 예외) */
     if(photoMissing(t, bucket[taskId]) && !(opts && opts.byParent)){
       photoSheet(taskId, day);
@@ -1967,17 +2031,23 @@
           var on = checkVerified(t, entry);
           var wait = photoMissing(t, entry);          /* 사진·독서 인증 대기 */
           var bq = bookQuizRequired(t);               /* v11: 📖 독서퀴즈 항목 */
+          var vq = vocabRequired(t);                  /* v12: 🔤 영단어 시험 항목 */
+          var vprog = vq ? vocabProg(c.id) : null;
+          var vtoday = vq ? vocabToday(c.id) : null;
           var meta = [t.time, t.note].filter(Boolean).join(' · ');
           var tag = '';
           if(pending) tag = '<span class="ttag">' + (bq ? '📖 승인 대기' : '📸 승인 대기') + '</span>';
+          else if(vq) tag = '<span class="ttag">🔤 ' + (vtoday.finished ? 'Unit 30' : ('Unit ' + vprog.unit + ' ' + (vtoday.step === 2 ? '스펠링' : '뜻'))) + '</span>';
           else if(bq) tag = '<span class="ttag">📖 독서퀴즈</span>';
           else if(t.needPhoto) tag = '<span class="ttag">' + (ph ? '📷 인증' : (entry && entry.byParent ? '✅ 부모 확인' : '📷 인증')) + '</span>';
           else if(ph) tag = '<span class="ttag">📷 사진</span>';
           var photoBtn = ph
             ? '<button class="tphotobtn" data-act="view-photo" data-kid="' + c.id + '" data-day="' + day + '" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 인증 사진 크게 보기"><img src="' + esc(ph.src) + '" alt="인증 사진"></button>'
-            : (bq
-              ? '<button class="tphotobtn" data-act="book-start" data-day="' + day + '" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 독서 인증하기">📖</button>'
-              : '<button class="tphotobtn" data-act="photo" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 사진 인증 올리기">📷</button>');
+            : (vq
+              ? '<button class="tphotobtn" data-act="vocab-start" data-day="' + day + '" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 단어시험 보기"><span class="tvq"><span>🔤</span><b>시험</b></span></button>'
+              : (bq
+                ? '<button class="tphotobtn" data-act="book-start" data-day="' + day + '" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 독서 인증하기">📖</button>'
+                : '<button class="tphotobtn" data-act="photo" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 사진 인증 올리기">📷</button>'));
           var waitLine = bq ? '📖 책 표지를 찍고 3문제 퀴즈를 풀면 부모님 확인 뒤 적립돼요'
                             : '📸 사진을 올리면 부모님 확인 뒤 적립돼요';
           var pendLine = bq
@@ -1990,6 +2060,7 @@
                 '<span class="ttitle">' + esc(t.title) + tag + '</span>' +
                 (meta ? '<span class="tmeta">' + esc(meta) + '</span>' : '') +
                 (wait ? '<span class="tmeta">' + waitLine + '</span>' : '') +
+                (vq && !on && !pending ? '<span class="tmeta">' + (vtoday.waiting ? '✅ 오늘 1단계 통과 · 내일 스펠링 시험' : ('🔤 ' + vocabStepName(vtoday.step) + ' · ' + vocabPassLine(20) + ' 통과')) + '</span>' : '') +
                 (pending ? '<span class="tmeta">' + esc(pendLine) + '</span>' : '') +
               '</span>' +
               '<span class="tpts">' + (pending ? '승인 대기' : (on ? '완료 +' : (wait ? '📷 +' : '+'))) + (pending ? '' : t.points + 'P') + '</span>' +
@@ -2951,6 +3022,403 @@
     }
   }
 
+
+  /* ═══════════ 🔤 v12: 브릭스 보카 900 단어시험 (2일 1유닛 · 20문제 · 15개 이상 통과) ═══════════
+     · 1일차 Step 1: Unit의 20단어를 영어로 하나씩 보여 주고 4지선다 한국어 뜻 고르기
+       (오답 3개는 같은 교재의 다른 단어 뜻에서 고른다)
+     · 2일차 Step 2: Step 1을 통과한 다음 날, 같은 Unit의 한국어 뜻을 보고 영어 단어 쓰기
+     · Step 2까지 통과하면 그 Unit은 끝 → 다음 날 다음 Unit의 Step 1이 나온다
+     · 통과하면 그날 할 일이 완료되고 포인트가 바로 적립된다 (앱이 직접 채점하므로 승인 대기 없음)
+     · 진행(Unit·단계·통과한 날·시험 기록)은 state.vocab에 담겨 Supabase family_state로 기기 간 동기화된다 */
+  var VOCAB_RAW = [
+    "child|아이;day|날, 하루;wear|입다, 신다;shelf|선반;have|가지다;loud|(소리가) 큰;soft|부드러운;bicycle|자전거;dream|꿈, 꿈꾸다;bowl|그릇;slow|느린;clock|시계;puppy|강아지;fun|재미, 재미있는;lunch|점심 식사;family|가족;call|부르다, 전화하다;run|달리다;many|많은;store|가게",
+    "bath|목욕;kitchen|부엌;eat|먹다;school|학교;friend|친구;name|이름;cute|귀여운;teach|가르치다;dinner|저녁 식사;sit|앉다;fine|좋은, 괜찮은;like|좋아하다;old|나이 든, 오래된;snack|간식;say|말하다;ready|준비된;wood|나무, 목재;student|학생;go|가다;closet|옷장",
+    "meal|식사;do|하다;elephant|코끼리;late|늦은;same|같은;basket|바구니;salt|소금;read|읽다;teacher|선생님;week|주, 일주일;easy|쉬운;new|새로운;class|수업, 반;meet|만나다;home|집;look|보다;fire|불;bread|빵;together|함께;talk|이야기하다",
+    "garden|정원;bottle|병;give|주다;use|사용하다;rainbow|무지개;sad|슬픈;in|~ 안에;funny|웃긴;market|시장;back|등, 뒤쪽;walk|걷다;notebook|공책;goat|염소;wash|씻다;camp|야영하다;smile|미소 짓다;hair|머리카락;flower|꽃;body|몸;sick|아픈",
+    "sea|바다;button|단추, 버튼;stair|계단;kite|연;make|만들다;only|오직, 단지;morning|아침;jungle|정글;full|가득한;farm|농장;different|다른;house|집;build|짓다;art|미술;living room|거실;ride|타다;long|긴;know|알다;catch|잡다;sleep|자다",
+    "before|~ 전에;race|경주;excited|신이 난;farmer|농부;bake|굽다;mountain|산;uncle|삼촌;find|찾다;dolphin|돌고래;clean|깨끗한, 청소하다;hand|손;brave|용감한;buy|사다;see|보다;tell|말해 주다;night|밤;deep|깊은;get|얻다;work|일하다;bedroom|침실",
+    "king|왕;photo|사진;hot|더운, 뜨거운;octopus|문어;leaf|잎;hospital|병원;break|부수다, 깨다;kid|아이;people|사람들;fly|날다;building|건물;after|~ 후에;weather|날씨;trip|여행;fast|빠른;act|연기하다;hole|구멍;watch|지켜보다;towel|수건;cheese|치즈",
+    "animal|동물;on|~ 위에;giraffe|기린;sugar|설탕;climb|오르다;aunt|이모, 고모;pea|완두콩;want|원하다;safe|안전한;stand|서다;camera|카메라;dry|마른;backpack|배낭;sunflower|해바라기;grow|자라다;hard|단단한, 어려운;smell|냄새, 냄새 맡다;rose|장미;restaurant|식당;number|숫자",
+    "butter|버터;quick|빠른;taste|맛, 맛보다;river|강;near|가까운;draw|그리다;afternoon|오후;cook|요리하다;clothes|옷;rainy|비 오는;mouth|입;large|큰;study|공부하다;onion|양파;glue|풀;worm|지렁이, 벌레;dress|원피스;help|돕다;fill|채우다;send|보내다",
+    "butterfly|나비;elbow|팔꿈치;sell|팔다;sport|운동, 스포츠;become|~이 되다;playground|놀이터;helmet|헬멧;start|시작하다;cut|자르다;short|짧은;sunny|화창한;tent|텐트;young|어린;high|높은;map|지도;next|다음의;hear|듣다;evening|저녁;show|보여 주다;pond|연못",
+    "tall|키가 큰;think|생각하다;bakery|빵집;learn|배우다;season|계절;lady|숙녀, 아주머니;road|길, 도로;put|놓다;close|닫다;under|~ 아래에;face|얼굴;strong|힘센, 강한;cloudy|흐린;push|밀다;sorry|미안한;swim|수영하다;drink|마시다;story|이야기;first|첫 번째의;orange|오렌지, 주황색",
+    "spider|거미;sky|하늘;listen|귀 기울여 듣다;letter|편지;trumpet|트럼펫;fall|떨어지다;scary|무서운;vegetable|채소;from|~부터;circle|원, 동그라미;time|시간;yummy|맛있는;tower|탑;queen|여왕;thank|고마워하다;bridge|다리;open|열다;end|끝;visit|방문하다;out|밖에",
+    "feel|느끼다;sandwich|샌드위치;winter|겨울;pilot|조종사;window|창문;every|모든;beautiful|아름다운;alone|혼자인;fix|고치다, 수리하다;pan|팬, 프라이팬;train|기차;strawberry|딸기;light|빛, 가벼운;hippo|하마;warm|따뜻한;live|살다;write|쓰다;tooth|이, 치아;shout|소리치다;take|가져가다",
+    "hungry|배고픈;life|삶, 생명;bubble|거품, 방울;sure|확신하는;water|물;dinosaur|공룡;quiet|조용한;summer|여름;top|꼭대기;soccer|축구;shake|흔들다;wet|젖은;claw|(동물의) 발톱;barn|헛간;weak|약한;enjoy|즐기다;into|~ 안으로;month|달, 월;mop|대걸레, 닦다;hit|치다",
+    "cookie|쿠키, 과자;spring|봄;gas|가스, 기체;heavy|무거운;paint|칠하다, 그림을 그리다;chick|병아리;paw|(동물의) 발;love|사랑, 사랑하다;stone|돌;again|다시;baker|제빵사;ocean|대양, 바다;stop|멈추다;snowy|눈이 오는;scarf|목도리;park|공원;low|낮은;color|색, 색깔;mix|섞다;wait|기다리다",
+    "hose|호스;umbrella|우산;wide|넓은;weekend|주말;blow|불다;tennis|테니스;fry|튀기다, 볶다;shoe|신발;police|경찰;foot|발;man|남자;drawing|그림, 소묘;lazy|게으른;bank|은행;speak|말하다;crab|게;cousin|사촌;wake|깨다, 깨우다;inside|안쪽에;drive|운전하다",
+    "ask|묻다, 질문하다;shine|빛나다;everyday|매일의;year|해, 년;idea|생각, 아이디어;chef|요리사;picture|그림, 사진;sing|노래하다;soup|수프;outside|밖에, 바깥쪽;noon|정오;guitar|기타;dark|어두운;broom|빗자루;dirty|더러운;forest|숲;nut|견과, 견과류;touch|만지다;shape|모양;mixture|혼합물",
+    "hop|깡충 뛰다;round|둥근;well|잘;question|질문;pianist|피아니스트;ruler|자;slide|미끄러지다;test|시험, 검사;cold|추운;bring|가져오다;pull|당기다;bean|콩;front|앞, 앞쪽;windy|바람이 부는;smart|똑똑한;money|돈;win|이기다;present|선물;sink|가라앉다, 싱크대;deer|사슴",
+    "over|~ 너머에, 위에;crayon|크레용;pipe|관, 파이프;meat|고기;news|뉴스, 소식;plant|식물, 심다;dig|파다, 캐다;hip|엉덩이, 볼기;much|많은, 많이;birthday|생일;enter|들어가다;town|마을, 시내;feeling|느낌, 감정;drop|떨어뜨리다, 방울;homework|숙제;street|거리, 길;turtle|거북;answer|대답, 대답하다;music|음악;colorful|다채로운",
+    "fat|뚱뚱한, 지방;pour|붓다, 따르다;here|여기에;paper|종이;singer|가수;violin|바이올린;lose|잃다, 지다;fool|바보;sweater|스웨터;team|팀, 모둠;cafe|카페;heavily|몹시, 심하게;keep|지키다, 계속하다;beach|해변, 바닷가;bright|밝은;goose|거위;wing|날개;sunglasses|선글라스;hold|잡다, 들다;wink|눈을 깜빡이다",
+    "whale|고래;doctor|의사;movie|영화;person|사람;classroom|교실;hurt|다치게 하다, 아프다;kind|친절한, 종류;garlic|마늘;slice|조각, 얇게 썰다;everybody|모두, 누구나;dance|춤추다, 춤;angry|화난;arrive|도착하다;fresh|신선한;moon|달;bookshelf|책장, 책꽂이;difficult|어려운;place|장소, 곳;oil|기름;change|바꾸다, 변화",
+    "salty|짠;lake|호수;busy|바쁜;breakfast|아침 식사;glove|장갑;shoulder|어깨;board|판자, 칠판;math|수학;nurse|간호사;early|이른, 일찍;join|참여하다, 가입하다;floor|바닥, 층;vase|꽃병;tonight|오늘 밤;sandal|샌들;pick|고르다, 집다;there|거기에;move|움직이다, 이사하다;salad|샐러드;add|더하다, 추가하다",
+    "album|앨범;seed|씨앗;sweet|달콤한, 단;blanket|담요;woman|여자, 여성;penguin|펭귄;fruit|과일;hate|미워하다, 싫어하다;choose|고르다, 선택하다;trash|쓰레기;leave|떠나다, 남기다;plate|접시;museum|박물관;word|단어, 말;share|나누다, 공유하다;land|땅, 육지;star|별;library|도서관;behind|~ 뒤에;boil|끓다, 끓이다",
+    "habit|습관, 버릇;scissors|가위;mug|머그잔, 컵;pay|지불하다, 내다;space|공간, 우주;fishbowl|어항;lizard|도마뱀;wall|벽;last|마지막의, 지난;messy|지저분한;laugh|웃다, 웃음;clay|점토, 찰흙;job|일, 직업;favorite|가장 좋아하는;jump|뛰다, 점프하다;everyone|모두, 여러분;tongue|혀;line|줄, 선;fight|싸우다, 싸움;worry|걱정하다, 걱정",
+    "glass|유리, 유리잔;telephone|전화기;coin|동전;winner|우승자, 승자;pretty|예쁜;skin|피부;bite|물다, 한 입;key|열쇠, 핵심;classmate|반 친구;invite|초대하다;really|정말로;honey|꿀, 여보;cheer|응원하다, 환호;sour|신맛의, 시큼한;quiz|퀴즈, 간단한 시험;roof|지붕;bookstore|서점;throw|던지다;order|순서, 주문하다;storm|폭풍",
+    "candle|양초;dragon|용;side|옆, 쪽;sound|소리, 건강한;free|무료의, 자유로운;snail|달팽이;across|~를 가로질러;happily|행복하게;restroom|화장실;gray|회색;thin|얇은, 마른;rich|부유한, 풍부한;mask|가면, 마스크;begin|시작하다;bead|구슬;scream|비명을 지르다;carry|나르다, 가지고 가다;interested|관심 있는;lie|눕다, 거짓말;hug|껴안다, 포옹하다",
+    "cave|동굴;hunt|사냥하다, 찾다;hundred|100, 백;painting|그림, 회화;right|오른쪽의, 맞는;tired|피곤한;stay|머물다;corner|모퉁이, 구석;head|머리;noisy|시끄러운;player|선수, 연주자;cross|건너다, 가로지르다;wonderful|멋진, 훌륭한;postcard|엽서;club|동아리, 클럽;kick|차다;wolf|늑대;television|텔레비전;seat|좌석, 자리;block|블록, 막다",
+    "puzzle|퍼즐, 수수께끼;thing|물건, 것;scared|무서워하는;sharp|날카로운;step|걸음, 단계;hurry|서두르다;tear|눈물, 찢다;easily|쉽게;try|해 보다, 시도하다;jacket|재킷, 겉옷;hill|언덕;mirror|거울;firefighter|소방관;hive|벌집;please|제발, 부탁하다;ring|반지, 울리다;ankle|발목;eagle|독수리;brush|붓, 솔, 닦다;bark|짖다, 나무껍질",
+    "save|구하다, 저축하다;ladybug|무당벌레;tail|꼬리;lucky|운이 좋은;mud|진흙;bored|지루한, 심심한;count|세다;robot|로봇;driver|운전자, 기사;narrow|좁은;die|죽다;poor|가난한, 불쌍한;wild|야생의;left|왼쪽의, 남은;cheek|뺨, 볼;all|모두, 전부;grass|잔디, 풀;rice|쌀, 밥;computer|컴퓨터;turn|돌다, 차례",
+    "cane|지팡이;watermelon|수박;tin|깡통, 주석;plan|계획, 계획하다;flag|깃발;magic|마술, 마법;quickly|빨리, 재빨리;purple|보라색;climber|등반가, 덩굴 식물;sleepy|졸린;ink|잉크;dirt|먼지, 흙;tasty|맛있는;need|필요하다;shiny|반짝이는;crocodile|악어;miss|놓치다, 그리워하다;pack|싸다, 짐을 꾸리다;follow|따라가다;erase|지우다"
+  ];
+  var VOCAB_BOOK = (function(){
+    var out = {};
+    for(var i=0;i<VOCAB_RAW.length;i++){
+      out[i+1] = VOCAB_RAW[i].split(';').map(function(pair){
+        var k = pair.indexOf('|');
+        return {w: pair.slice(0, k).trim(), m: pair.slice(k+1).trim()};
+      });
+    }
+    return out;
+  })();
+  var VOCAB_UNITS = VOCAB_RAW.length;      /* 30유닛 */
+  var VOCAB_PASS = 15;                     /* 20문제 중 15개 이상 통과 (75%) */
+
+  function vocabRequired(t){ return !!(t && t.vocab); }
+  function vocabWords(unit){
+    var u = clamp(parseInt(unit, 10) || 1, 1, VOCAB_UNITS);
+    return VOCAB_BOOK[u] || VOCAB_BOOK[1];
+  }
+  function vocabShuffle(list){
+    var a = list.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  /* 진행 상황: 아이마다 하나 (기본 Unit 1 · 1단계) */
+  function vocabProg(cid){
+    if(!state.vocab || typeof state.vocab !== 'object') state.vocab = {};
+    var p = state.vocab[cid];
+    if(!p || typeof p !== 'object'){
+      p = state.vocab[cid] = {unit:1, step:1, step1Day:'', finished:false, history:[]};
+    }
+    if(!Array.isArray(p.history)) p.history = [];
+    return p;
+  }
+  function vocabTaskOf(cid){
+    var list = tasksFor(cid).filter(function(t){ return t.vocab; });
+    return list.length ? list[0] : null;
+  }
+  /* 오늘 볼 수 있는 단계 — 1단계를 통과한 날은 쉬고 다음 날 2단계 */
+  function vocabToday(cid){
+    var p = vocabProg(cid);
+    if(p.finished) return {step:0, finished:true, waiting:false};
+    if(p.step === 2){
+      if(p.step1Day && dateKey() <= p.step1Day) return {step:1, finished:false, waiting:true};
+      return {step:2, finished:false, waiting:false};
+    }
+    return {step:1, finished:false, waiting:false};
+  }
+  function vocabStepName(step){ return step === 2 ? '2단계 스펠링 쓰기' : '1단계 뜻 고르기'; }
+  function vocabPassLine(total){ return Math.ceil((total || 20) * 0.75) + '개 이상'; }
+  function vocabNorm(s){
+    return String(s == null ? '' : s).toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  /* 대소문자·앞뒤 공백·띄어쓰기는 무시하고 채점한다 (living room = livingroom) */
+  function vocabSame(a, b){
+    var x = vocabNorm(a), y = vocabNorm(b);
+    if(x === y) return true;
+    return !!x && x.replace(/ /g, '') === y.replace(/ /g, '');
+  }
+  /* 20문제 만들기 — 1단계는 같은 Unit의 다른 단어 뜻 3개를 오답으로 섞는다 */
+  function vocabBuild(unit, step){
+    var words = vocabWords(unit);
+    var out = [];
+    vocabShuffle(words).forEach(function(item){
+      if(step === 1){
+        var pool = words.filter(function(x){ return x.m !== item.m; }).map(function(x){ return x.m; });
+        var opts = vocabShuffle(pool).slice(0, 3).concat([item.m]);
+        opts = vocabShuffle(opts);
+        out.push({w:item.w, m:item.m, choices:opts, answerIndex:opts.indexOf(item.m)});
+      } else {
+        out.push({w:item.w, m:item.m});
+      }
+    });
+    return out;
+  }
+
+  /* 시험 창 열기 — 오늘 이미 통과했으면 결과만 보여 준다 */
+  function vocabSheet(taskId, dayKey){
+    var t = findTask(taskId);
+    if(!t) return;
+    var c = kid(t.childId);
+    if(kidLocked(c.id)){ toast('먼저 ' + c.name + '의 비밀번호를 넣어 주세요'); return; }
+    var day = dayKey || selKey();
+    if(day !== dateKey()){ toast('단어시험은 오늘 날짜에서 볼 수 있어요'); return; }
+    var cur = checksOf(day, c.id)[t.id];
+    if(cur && checkVerified(t, cur)){ vocabDoneSheet(t, c); return; }
+    var p = vocabProg(c.id), vt = vocabToday(c.id);
+    if(vt.finished){ vocabFinishedSheet(c); return; }
+    if(vt.waiting){ vocabWaitingSheet(t, c, p); return; }
+    ui.vocabDraft = {taskId:t.id, kidId:c.id, day:day, unit:p.unit, step:vt.step,
+                     idx:0, answers:[], questions:vocabBuild(p.unit, vt.step), phase:'quiz', done:false};
+    vocabRender();
+  }
+
+  function vocabHead(c, unit, extra){
+    return '<h3>🔤 영단어 시험</h3>' +
+      '<div class="photometa"><span>' + esc(c.emoji) + ' ' + esc(c.name) + ' · 브릭스 보카 900</span><span>Unit ' + pad(unit) + '</span></div>' +
+      (extra || '');
+  }
+
+  function vocabRender(){
+    var d = ui.vocabDraft;
+    if(!d) return;
+    var t = findTask(d.taskId);
+    if(!t) return;
+    var c = kid(d.kidId);
+    var q = d.questions[d.idx];
+    if(!q) return;
+    var total = d.questions.length;
+    var pct = Math.round((d.idx / total) * 100);
+    var bar = '<div class="vq-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="vq-count"><b>' + (d.idx + 1) + '</b> / ' + total + ' · ' + esc(vocabStepName(d.step)) + '</div>';
+    var body, foot;
+    if(d.step === 1){
+      body = '<div class="vq-word">' + esc(q.w) + '</div>' +
+        '<div class="vq-ask">뜻을 고르세요</div>' +
+        '<div class="vq-choices">' + q.choices.map(function(x, i){
+          return '<button class="vq-choice" data-act="vocab-pick" data-i="' + i + '">' +
+            '<span class="vqi">' + (i + 1) + '</span><span>' + esc(x) + '</span></button>';
+        }).join('') + '</div>';
+      foot = '<div class="hint" style="text-align:center;margin-top:10px">20문제 중 ' + vocabPassLine(total) + ' 맞히면 통과예요</div>';
+    } else {
+      body = '<div class="vq-word vq-mean">' + esc(q.m) + '</div>' +
+        '<div class="vq-ask">영어 단어를 쓰세요</div>' +
+        '<input id="vq-input" class="vq-input" type="text" maxlength="30" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="영어로 입력">';
+      foot = '<button class="btn-primary" style="margin-top:10px" data-act="vocab-next">다음</button>' +
+        '<button class="btn-ghost" style="margin-top:8px" data-act="vocab-skip">모르겠어요</button>' +
+        '<div class="hint" style="text-align:center;margin-top:8px">대소문자·띄어쓰기는 채점에서 무시해요</div>';
+    }
+    openSheet(
+      vocabHead(c, d.unit, '') + bar + body + foot +
+      '<div class="sheet-actions" style="margin-top:10px"><button class="btn-ghost" data-act="vocab-quit">그만두기</button></div>'
+    );
+    if(d.step === 2){
+      setTimeout(function(){
+        var el = document.getElementById('vq-input');
+        if(el) try{ el.focus(); }catch(e){}
+      }, 80);
+    }
+  }
+
+  function vocabPick(i){
+    var d = ui.vocabDraft;
+    if(!d || d.busy) return;
+    var q = d.questions[d.idx];
+    if(!q || !q.choices) return;
+    d.answers[d.idx] = q.choices[i];
+    d.busy = true;
+    var btns = document.querySelectorAll('[data-act="vocab-pick"]');
+    for(var k=0;k<btns.length;k++){
+      btns[k].classList.toggle('on', parseInt(btns[k].getAttribute('data-i'), 10) === i);
+    }
+    setTimeout(function(){
+      if(ui.vocabDraft !== d) return;
+      d.busy = false;
+      d.idx++;
+      if(d.idx >= d.questions.length) vocabGrade(); else vocabRender();
+    }, 170);
+  }
+  function vocabNext(){
+    var d = ui.vocabDraft;
+    if(!d) return;
+    var el = document.getElementById('vq-input');
+    d.answers[d.idx] = el ? (el.value || '') : '';
+    d.idx++;
+    if(d.idx >= d.questions.length) vocabGrade(); else vocabRender();
+  }
+  function vocabSkip(){
+    var d = ui.vocabDraft;
+    if(!d) return;
+    d.answers[d.idx] = '';
+    d.idx++;
+    if(d.idx >= d.questions.length) vocabGrade(); else vocabRender();
+  }
+
+  /* 채점 → 통과면 진행 저장 + 그날 할 일 완료 */
+  function vocabGrade(){
+    var d = ui.vocabDraft;
+    if(!d || d.phase !== 'quiz') return;
+    var total = d.questions.length;
+    var need = Math.ceil(total * 0.75);
+    var correct = 0, wrong = [];
+    d.questions.forEach(function(q, i){
+      var mine = d.answers[i];
+      var ok = (d.step === 2) ? vocabSame(mine, q.w) : (mine === q.m);
+      if(ok) correct++;
+      else wrong.push({w:q.w, m:q.m, mine:(mine == null ? '' : String(mine))});
+    });
+    var pass = correct >= need;
+    var p = vocabProg(d.kidId);
+    p.history = [{
+      unit:d.unit, step:d.step, day:d.day, correct:correct, total:total, pass:pass, ts:Date.now(),
+      wrong: wrong.slice(0, 20).map(function(x){ return x.w; })
+    }].concat(p.history || []).slice(0, 40);
+    if(pass){
+      if(d.step === 2){
+        if(d.unit >= VOCAB_UNITS){ p.finished = true; p.unit = VOCAB_UNITS; p.step = 2; }
+        else { p.unit = d.unit + 1; p.step = 1; }
+        p.step1Day = '';
+      } else {
+        p.step = 2;
+        p.step1Day = d.day;
+      }
+      state.updatedAt = Date.now();
+      save();
+    }
+    d.correct = correct; d.pass = pass; d.wrong = wrong; d.need = need; d.phase = 'result';
+    vocabResultSheet();
+  }
+
+  function vocabResultSheet(){
+    var d = ui.vocabDraft;
+    if(!d) return;
+    var t = findTask(d.taskId);
+    if(!t) return;
+    var c = kid(d.kidId);
+    var total = d.questions.length;
+    /* 통과했으면 그날 할 일 완료 + 포인트 적립 (앱이 채점하므로 부모 승인 없이 바로) */
+    if(d.pass && !d.done){
+      d.done = true;
+      var already = checksOf(d.day, t.childId)[t.id];
+      if(!already) checkTask(d.day, t.childId, t.id, {byVocab:true});
+    }
+    var nextLine = '';
+    if(d.pass){
+      if(d.step === 1) nextLine = '🌙 내일 같은 Unit의 <b>2단계 스펠링 쓰기</b>가 나와요.';
+      else if(d.unit >= VOCAB_UNITS) nextLine = '🏁 마지막 Unit까지 마쳤어요! 부모 모드에서 Unit을 골라 복습할 수 있어요.';
+      else nextLine = '🌙 내일부터 <b>Unit ' + pad(d.unit + 1) + '</b> 1단계(뜻 고르기)가 나와요.';
+    }
+    var wrongHTML = d.wrong.length
+      ? '<div class="vq-wrong"><div class="vq-wh">틀린 단어 ' + d.wrong.length + '개</div>' + d.wrong.map(function(x){
+          return '<div class="vqw"><div class="vqwt"><b>' + esc(x.w) + '</b><span>' + esc(x.m) + '</span></div>' +
+            '<div class="vqwm">내 답: ' + (x.mine ? esc(x.mine) : '—') + '</div></div>';
+        }).join('') + '</div>'
+      : '<div class="bq-score ok" style="margin-top:2px">틀린 단어가 없어요! 완벽해요 🎉</div>';
+    openSheet(
+      vocabHead(c, d.unit, '') +
+      '<div class="vq-score ' + (d.pass ? 'ok' : 'no') + '">' + d.correct + ' / ' + total + ' · ' + (d.pass ? '통과!' : '아쉬워요') + '</div>' +
+      '<div class="vq-note ' + (d.pass ? 'ok' : 'no') + '">' +
+        (d.pass
+          ? '✅ ' + t.title + ' 완료 · +' + t.points + 'P 적립<br>' + nextLine
+          : '통과하려면 ' + d.need + '개 이상 맞혀야 해요. 틀린 단어를 보고 다시 풀어 보세요.') +
+      '</div>' +
+      wrongHTML +
+      (d.pass
+        ? '<div class="sheet-actions" style="margin-top:12px"><button class="btn-primary" data-act="close-modal">확인</button></div>'
+        : '<div class="sheet-actions" style="margin-top:12px">' +
+            '<button class="btn-primary" data-act="vocab-retry">🔁 다시 풀기</button>' +
+            '<button class="btn-ghost" data-act="vocab-quit">그만두기</button></div>')
+    );
+  }
+
+  function vocabRetry(){
+    var d = ui.vocabDraft;
+    if(!d) return;
+    d.questions = vocabBuild(d.unit, d.step);
+    d.idx = 0; d.answers = []; d.correct = 0; d.wrong = []; d.pass = false; d.phase = 'quiz'; d.done = false;
+    vocabRender();
+  }
+
+  /* 오늘 이미 통과한 항목을 눌렀을 때 — 점수만 보여 준다 (실수로 체크가 풀리지 않게) */
+  function vocabDoneSheet(t, c){
+    var p = vocabProg(c.id);
+    var hist = (p.history || []).filter(function(h){ return h.day === dateKey(); })[0];
+    openSheet(
+      vocabHead(c, hist ? hist.unit : p.unit, '') +
+      '<div class="vq-score ok">' + (hist ? hist.correct + ' / ' + hist.total + ' · 통과!' : '오늘 통과했어요!') + '</div>' +
+      '<div class="vq-note ok">✅ 오늘 ' + esc(t.title) + ' 완료 · +' + t.points + 'P<br>' +
+        (p.finished ? '🏁 모든 Unit을 마쳤어요.' :
+          (p.step === 2 ? '🌙 내일 같은 Unit의 2단계 스펠링 시험이 나와요.' : '🌙 내일부터 Unit ' + pad(p.unit) + ' 1단계가 나와요.')) +
+      '</div>' +
+      '<div class="hint" style="text-align:center">체크를 취소하려면 부모 모드의 ✅ 체크 관리에서 해 주세요.</div>' +
+      '<div class="sheet-actions" style="margin-top:12px"><button class="btn-primary" data-act="close-modal">확인</button></div>'
+    );
+  }
+
+  /* 1단계를 오늘 통과해 2단계는 내일 — 오늘은 여기까지 */
+  function vocabWaitingSheet(t, c, p){
+    var hist = (p.history || []).filter(function(h){ return h.unit === p.unit && h.step === 1; })[0];
+    openSheet(
+      vocabHead(c, p.unit, '') +
+      '<div class="vq-score ok">' + (hist ? hist.correct + ' / ' + hist.total + ' · 1단계 통과!' : '1단계 통과!') + '</div>' +
+      '<div class="vq-note ok">오늘은 1단계를 마쳤어요.<br><b>내일</b> 같은 Unit의 <b>2단계 스펠링 쓰기</b>가 나와요.</div>' +
+      '<div class="sheet-actions" style="margin-top:12px"><button class="btn-primary" data-act="close-modal">확인</button></div>'
+    );
+  }
+  function vocabFinishedSheet(c){
+    openSheet(
+      vocabHead(c, VOCAB_UNITS, '') +
+      '<div class="vq-score ok">🏁 30유닛을 모두 마쳤어요!</div>' +
+      '<div class="vq-note ok">복습하려면 부모 모드의 <b>🔤 영단어 시험</b>에서 Unit과 단계를 다시 골라 주세요.</div>' +
+      '<div class="sheet-actions" style="margin-top:12px"><button class="btn-primary" data-act="close-modal">확인</button></div>'
+    );
+  }
+
+  /* 부모 모드에서 진행(Unit·단계) 수동 변경 — 중간부터 시작하거나 복습할 때 */
+  function vocabShiftUnit(cid, dir){
+    var p = vocabProg(cid);
+    p.unit = clamp(p.unit + (dir < 0 ? -1 : 1), 1, VOCAB_UNITS);
+    p.step = 1; p.step1Day = ''; p.finished = false;
+    state.updatedAt = Date.now();
+    save(); render();
+    toast(kid(cid).name + ' · Unit ' + p.unit + ' 1단계로 맞췄어요');
+  }
+  function vocabSetStep(cid, step){
+    var p = vocabProg(cid);
+    p.step = (step === 2) ? 2 : 1;
+    p.step1Day = '';
+    p.finished = false;
+    state.updatedAt = Date.now();
+    save(); render();
+    toast(kid(cid).name + ' · Unit ' + p.unit + ' ' + (p.step === 2 ? '2단계 스펠링' : '1단계 뜻 고르기') + '로 맞췄어요');
+  }
+  function vocabReset(cid){
+    var c = kid(cid);
+    confirmAsk('단어시험을 Unit 1부터 다시 시작할까요?',
+      esc(c.name) + '의 진행을 <b>Unit 1 · 1단계</b>로 되돌려요. 지난 시험 기록은 남아 있어요.',
+      'Unit 1부터', function(){
+        var p = vocabProg(cid);
+        p.unit = 1; p.step = 1; p.step1Day = ''; p.finished = false;
+        state.updatedAt = Date.now();
+        save(); closeModal(); render();
+        toast(c.name + ' · Unit 1 1단계부터 다시 시작해요');
+      });
+  }
+
+  /* 부모 모드 카드 — 아이별 진행(Unit·단계) 확인과 수동 변경 */
+  function vocabAdminHTML(){
+    var rows = state.children.map(function(c){
+      var t = vocabTaskOf(c.id);
+      if(!t) return '';
+      var p = vocabProg(c.id), vt = vocabToday(c.id);
+      var hist = (p.history || [])[0];
+      var stateText = vt.finished ? '🏁 30유닛 완료' : ('Unit ' + p.unit + ' · ' + (vt.waiting ? '내일 2단계 스펠링' : vocabStepName(vt.step)));
+      return '<div class="prow" style="flex-wrap:wrap;gap:8px 6px">' +
+        '<div style="flex:1 0 100%;display:flex;align-items:baseline;gap:8px">' +
+          '<div class="pin-name">' + esc(c.emoji) + ' ' + esc(c.name) + '</div>' +
+          '<div class="pin-meta">' + stateText + '</div>' +
+        '</div>' +
+        '<div class="pin-meta" style="flex:1 0 100%">' +
+          (hist ? ('최근 ' + fmtDate(hist.day || dateKey(new Date(hist.ts || Date.now()))) + ' · Unit ' + hist.unit + ' ' + (hist.step === 2 ? '스펠링' : '뜻') + ' ' + hist.correct + '/' + hist.total + (hist.pass ? ' 통과' : ' 불통과'))
+                : '아직 시험 기록이 없어요') +
+        '</div>' +
+        '<button class="mini" data-act="vocab-unit" data-kid="' + esc(c.id) + '" data-dir="-1">◀ 유닛</button>' +
+        '<button class="mini" data-act="vocab-unit" data-kid="' + esc(c.id) + '" data-dir="1">유닛 ▶</button>' +
+        '<button class="mini" data-act="vocab-step" data-kid="' + esc(c.id) + '" data-step="1">1단계</button>' +
+        '<button class="mini" data-act="vocab-step" data-kid="' + esc(c.id) + '" data-step="2">2단계</button>' +
+        '<button class="mini warn" data-act="vocab-reset" data-kid="' + esc(c.id) + '">Unit 1부터</button>' +
+      '</div>';
+    }).filter(Boolean).join('');
+    return (rows || '<div class="hint" style="padding:8px 0">할 일을 수정해 <b>🔤 영단어 시험</b>을 켜면 여기에서 Unit·단계를 바꿀 수 있어요.</div>') +
+      '<div class="hint" style="margin-top:8px;line-height:1.6">브릭스 보카 900 · 30유닛 600단어 내장 · 유닛마다 20문제<br>' +
+      '1일차는 <b>영어 → 뜻 고르기</b>, 2일차는 <b>뜻 → 스펠링 쓰기</b>이고 ' + VOCAB_PASS + '개 이상 맞히면 통과해요. 통과하면 그날 계획이 완료되고 포인트가 바로 적립돼요.</div>';
+  }
+
   function attachPhoto(taskId, dayKey, dataUrl, dim){
     var t = findTask(taskId);
     if(!t) return;
@@ -3450,7 +3918,7 @@
     var cid = childId || t.childId;
     var e = checksOf(day, cid)[taskId];
     if(e){ uncheckTask(day, cid, taskId); }
-    else if(photoRequired(t)){ checkTask(day, cid, taskId, {byParent: true}); }
+    else if(photoRequired(t) || vocabRequired(t)){ checkTask(day, cid, taskId, {byParent: true}); }
     else { checkTask(day, cid, taskId); }
     parentChecksSheet(cid, ui.parentCheckOffset || 0);
   }
@@ -3650,7 +4118,7 @@
       return '<div class="prow">' +
         '<div style="flex:1;min-width:0">' +
           '<div class="pin-name">' + esc(t.title) + '</div>' +
-          '<div class="pin-meta">' + esc([t.time, t.note, '+' + t.points + 'P', t.bookQuiz ? '📖 독서퀴즈' : (t.needPhoto ? '📷 사진 인증 필요' : '')].filter(Boolean).join(' · ')) + '</div>' +
+          '<div class="pin-meta">' + esc([t.time, t.note, '+' + t.points + 'P', t.vocab ? '🔤 영단어 시험' : (t.bookQuiz ? '📖 독서퀴즈' : (t.needPhoto ? '📷 사진 인증 필요' : ''))].filter(Boolean).join(' · ')) + '</div>' +
         '</div>' +
         '<button class="mini" data-act="edit-task" data-id="' + t.id + '">수정</button>' +
         '<button class="mini warn" data-act="del-task" data-id="' + t.id + '">삭제</button>' +
@@ -3694,6 +4162,11 @@
         taskRows +
         '<button class="btn-primary" style="margin-top:12px" data-act="new-task">+ 항목 추가</button>' +
       '</div></div>' +
+
+      '<div class="card pcard">' +
+        '<div class="sec-head" style="padding:0;margin-bottom:8px"><div class="sec-title">🔤 영단어 시험 (브릭스 보카 900)</div></div>' +
+        vocabAdminHTML() +
+      '</div>' +
 
       '<div class="card pcard">' +
         '<div class="sec-head" style="padding:0;margin-bottom:8px"><div class="sec-title">🎁 보상 관리</div></div>' +
@@ -3796,6 +4269,7 @@
         '<div class="sec-head" style="padding:0;margin-bottom:8px"><div class="sec-title">❓ 사용법</div></div>' +
         '<div class="hint" style="line-height:1.75">' +
           '• 아이 탭을 눌러 아이를 고르고, 오늘의 계획을 눌러 체크하면 포인트가 바로 쌓여요.<br>' +
+          '• 🔤 <b>영단어 시험</b>(브릭스 보카 900)을 켠 항목은 이틀에 한 Unit씩 봐요. 1일차는 영어 → 뜻 고르기, 2일차는 뜻 → 스펠링 쓰기이고 20문제 중 <b>15개 이상</b> 맞히면 그날 계획이 완료되고 포인트가 바로 적립돼요. Unit·단계는 이 화면의 <b>🔤 영단어 시험</b>에서 바꿀 수 있어요.<br>' +
           '• 📸 <b>사진 인증</b> 항목은 아이가 사진을 올리면 <b>승인 대기</b>로 올라요. 이 화면의 <b>📸 사진 인증 승인</b>에서 사진을 확인하고 <b>승인</b>을 누르면 그때 포인트가 적립되고, <b>반려</b>하면 아이가 다시 올릴 수 있어요.<br>' +
           '• 자정이 지나면 오늘 체크는 새로 시작되고, 누적 포인트와 최근 7일 기록은 그대로 남아요.<br>' +
           '• 상점에서 포인트를 써서 보상을 교환할 수 있어요.<br>' +
@@ -3886,6 +4360,11 @@
         '<span style="margin:0;font-size:13px;font-weight:700;color:var(--ink-2)">📖 독서퀴즈 <span style="font-weight:600;color:var(--ink-3)">(책 표지 사진 + 3문제 퀴즈)</span></span>' +
       '</label>' +
       '<div class="hint" style="margin:-4px 0 10px;line-height:1.6">독서퀴즈를 켜면 아이가 <b>책 표지 사진</b>을 올리고 AI가 낸 <b>3문제 중 2문제 이상</b>을 맞혀야 해요. 통과하면 부모님 승인 뒤에 적립돼요.</div>' +
+      '<label class="field" style="display:flex;align-items:center;gap:9px;background:#fbfcfe;border:1.5px solid #e6e9f0;border-radius:13px;padding:11px 12px">' +
+        '<input id="f-vocab" type="checkbox" style="width:20px;height:20px;min-height:20px;flex:none;padding:0"' + (task.vocab ? ' checked' : '') + '>' +
+        '<span style="margin:0;font-size:13px;font-weight:700;color:var(--ink-2)">🔤 영단어 시험 <span style="font-weight:600;color:var(--ink-3)">(브릭스 보카 900 · 하루 20단어)</span></span>' +
+      '</label>' +
+      '<div class="hint" style="margin:-4px 0 10px;line-height:1.6">이틀에 한 Unit씩 봐요. 1일차는 <b>영어 → 뜻 고르기</b>, 2일차는 <b>뜻 → 스펠링 쓰기</b>이고 <b>20문제 중 15개 이상</b> 맞히면 통과해요. 통과하면 그날 계획이 완료되고 포인트가 바로 적립돼요. 진행 Unit은 부모 모드 <b>🔤 영단어 시험</b>에서 바꿀 수 있어요.</div>' +
       '<div class="sheet-actions">' +
         '<button class="btn-ghost" data-act="close-modal">취소</button>' +
         '<button class="btn-primary" data-act="save-task" data-id="' + (isNew ? '' : task.id) + '">' + (isNew ? '추가하기' : '저장') + '</button>' +
@@ -3902,16 +4381,17 @@
     var note = (document.getElementById('f-note').value || '').trim();
     var needPhoto = !!(document.getElementById('f-needphoto') && document.getElementById('f-needphoto').checked);
     var bookQuiz = !!(document.getElementById('f-bookquiz') && document.getElementById('f-bookquiz').checked);
+    var vocabExam = !!(document.getElementById('f-vocab') && document.getElementById('f-vocab').checked);
     if(id){
       var wasNeedPhoto = false, wasBookQuiz = false;
       state.tasks.forEach(function(t){
-        if(t.id===id){ wasNeedPhoto = !!t.needPhoto; wasBookQuiz = !!t.bookQuiz; t.title=title; t.points=points; t.childId=childId; t.time=time; t.note=note; t.needPhoto=needPhoto; t.bookQuiz=bookQuiz; }
+        if(t.id===id){ wasNeedPhoto = !!t.needPhoto; wasBookQuiz = !!t.bookQuiz; t.title=title; t.points=points; t.childId=childId; t.time=time; t.note=note; t.needPhoto=needPhoto; t.bookQuiz=bookQuiz; t.vocab=vocabExam; }
       });
       /* 사진 인증·독서퀴즈를 새로 켜면, 사진 없이 완료돼 있던 오늘·어제·그저께 체크를 되돌린다 */
       var dropped = ((needPhoto && !wasNeedPhoto) || (bookQuiz && !wasBookQuiz)) ? reconcilePhotoChecks() : 0;
       toast('계획을 수정했어요' + (dropped ? ' · 사진이 없던 ' + dropped + '개 체크를 완료에서 되돌렸어요' : ''));
     } else {
-      state.tasks.push({id:uid(), childId:childId, title:title, time:time, note:note, points:points, order:state.tasks.length, needPhoto:needPhoto, bookQuiz:bookQuiz});
+      state.tasks.push({id:uid(), childId:childId, title:title, time:time, note:note, points:points, order:state.tasks.length, needPhoto:needPhoto, bookQuiz:bookQuiz, vocab:vocabExam});
       toast('계획을 추가했어요');
     }
     ui.manageKid = childId;
@@ -4162,6 +4642,35 @@
       case 'bq-fb-submit':
         bookFallbackSubmit();
         break;
+      case 'vocab-start':
+        vocabSheet(id, el.getAttribute('data-day') || selKey());
+        break;
+      case 'vocab-pick':
+        vocabPick(parseInt(el.getAttribute('data-i'), 10) || 0);
+        break;
+      case 'vocab-next':
+        vocabNext();
+        break;
+      case 'vocab-skip':
+        vocabSkip();
+        break;
+      case 'vocab-retry':
+        vocabRetry();
+        break;
+      case 'vocab-quit':
+        ui.vocabDraft = null;
+        closeModal();
+        toast('시험을 그만뒀어요 · 다시 시작할 수 있어요');
+        break;
+      case 'vocab-unit':
+        vocabShiftUnit(el.getAttribute('data-kid'), parseInt(el.getAttribute('data-dir'), 10) || 1);
+        break;
+      case 'vocab-step':
+        vocabSetStep(el.getAttribute('data-kid'), parseInt(el.getAttribute('data-step'), 10) || 1);
+        break;
+      case 'vocab-reset':
+        vocabReset(el.getAttribute('data-kid'));
+        break;
       case 'view-photo':
         openPhotoView(el.getAttribute('data-kid'), el.getAttribute('data-day'), id);
         break;
@@ -4278,10 +4787,11 @@
       case 'close-modal':
         ui.pcheckSheet = null;
         ui.bookDraft = null;      /* v11: 다기 전에 닫으면 AI 응답이 와도 창을 다시 열지 않는다 */
+        ui.vocabDraft = null;     /* v12: 닫으면 시험 답안은 버린다 */
         closeModal();
         break;
       case 'backdrop':
-        if(ev.target === el){ ui.pcheckSheet = null; ui.bookDraft = null; closeModal(); }
+        if(ev.target === el){ ui.pcheckSheet = null; ui.bookDraft = null; ui.vocabDraft = null; closeModal(); }
         break;
       case 'confirm-yes':
         if(ui.modalConfirm){ var fn = ui.modalConfirm; ui.modalConfirm = null; fn(); }
@@ -4425,6 +4935,15 @@
         var nx = document.getElementById(order[i+1]);
         if(nx) try{ nx.focus(); }catch(e){}
       }
+    }
+  });
+
+  /* 🔤 단어시험 스펠링 입력: Enter로 다음 문제 */
+  document.addEventListener('keydown', function(ev){
+    if(!ev.target || ev.target.id !== 'vq-input') return;
+    if(ev.key === 'Enter' || ev.keyCode === 13){
+      ev.preventDefault();
+      vocabNext();
     }
   });
 
