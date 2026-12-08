@@ -2042,10 +2042,10 @@
           else if(bq) tag = '<span class="ttag">📖 독서퀴즈</span>';
           else if(t.needPhoto) tag = '<span class="ttag">' + (ph ? '📷 인증' : (entry && entry.byParent ? '✅ 부모 확인' : '📷 인증')) + '</span>';
           else if(ph) tag = '<span class="ttag">📷 사진</span>';
-          var photoBtn = ph
-            ? '<button class="tphotobtn" data-act="view-photo" data-kid="' + c.id + '" data-day="' + day + '" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 인증 사진 크게 보기"><img src="' + esc(ph.src) + '" alt="인증 사진"></button>'
-            : (vq
-              ? '<button class="tphotobtn" data-act="vocab-start" data-day="' + day + '" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 단어시험 보기"><span class="tvq"><span>🔤</span><b>시험</b></span></button>'
+          var photoBtn = vq
+            ? '<button class="tphotobtn" data-act="vocab-start" data-day="' + day + '" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 단어시험 보기"><span class="tvq"><span>🔤</span><b>시험</b></span></button>'
+            : (ph
+              ? '<button class="tphotobtn" data-act="view-photo" data-kid="' + c.id + '" data-day="' + day + '" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 인증 사진 크게 보기"><img src="' + esc(ph.src) + '" alt="인증 사진"></button>'
               : (bq
                 ? '<button class="tphotobtn" data-act="book-start" data-day="' + day + '" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 독서 인증하기">📖</button>'
                 : '<button class="tphotobtn" data-act="photo" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 사진 인증 올리기">📷</button>'));
