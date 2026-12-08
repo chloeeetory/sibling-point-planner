@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- 삼남매 포인트 플래너 v12 (2026-12-08)
      · 🔤 영단어 시험: 브릭스 보카 900 30유닛 600단어 — 하루 20단어, 1일차 뜻 고르기 → 2일차 스펠링 쓰기, 15개 이상 통과
+       (단어 목록: 브릭스 보카 900 목차 Unit 01~30 · 유닛당 20단어 / 뜻: 표준 국어 뜻)
      · 📖 독서 인증: 부모가 항목에 '독서퀴즈'를 켜면, 아이가 책 표지 사진을 올리고 AI가 읽은 제목으로 3문제 퀴즈를 풀어 2문제 이상 맞히면 '승인 대기'로 올라간다
      · AI(책 표지 읽기·퀴즈 만들기) 연결 전에는 책 제목 + 기억나는 내용 한 줄로 대신 올리는 안전한 대체 제출
      · 📸 사진 인증: 아이가 사진을 올리면 '승인 대기'로 두고, 부모가 승인해야 완료·포인트 적립 (반려하면 다시 올리기)
@@ -3307,12 +3308,12 @@
           ? '✅ ' + t.title + ' 완료 · +' + t.points + 'P 적립<br>' + nextLine
           : '통과하려면 ' + d.need + '개 이상 맞혀야 해요. 틀린 단어를 보고 다시 풀어 보세요.') +
       '</div>' +
-      wrongHTML +
       (d.pass
         ? '<div class="sheet-actions" style="margin-top:12px"><button class="btn-primary" data-act="close-modal">확인</button></div>'
         : '<div class="sheet-actions" style="margin-top:12px">' +
             '<button class="btn-primary" data-act="vocab-retry">🔁 다시 풀기</button>' +
-            '<button class="btn-ghost" data-act="vocab-quit">그만두기</button></div>')
+            '<button class="btn-ghost" data-act="vocab-quit">그만두기</button></div>') +
+      wrongHTML
     );
   }
 
